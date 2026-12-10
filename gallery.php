@@ -52,7 +52,7 @@ if (is_dir($imageDirectory)) {
     <!-- Icons & Design System -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/theme.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.min.css">
 
 </head>
 <body>
@@ -202,14 +202,32 @@ if (is_dir($imageDirectory)) {
                             ?>
                             <button type="button"
                                 class="sgs-gallery-card"
+                                aria-label="Open gallery photo <?php echo (int)($index + 1); ?>"
                                 data-sgs-lightbox-src="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>"
                                 data-sgs-lightbox-alt="Shakuntlam Global School Gallery Image <?php echo (int)($index + 1); ?>">
-                                <img src="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>"
-                                     alt="Shakuntlam Global School Gallery Image <?php echo (int)($index + 1); ?>"
-                                     width="<?php echo $imgW; ?>"
-                                     height="<?php echo $imgH; ?>"
-                                     loading="lazy"
-                                     decoding="async">
+                                <?php
+                                $baseName = pathinfo($url, PATHINFO_FILENAME);
+                                $webpFull = 'assets/images/gallery-webp/' . $baseName . '.webp';
+                                $webp600 = 'assets/images/gallery-webp/' . $baseName . '-600w.webp';
+                                ?>
+                                <?php if (file_exists($webpFull) && file_exists($webp600)): ?>
+                                    <picture>
+                                        <source srcset="<?php echo htmlspecialchars($webp600, ENT_QUOTES, 'UTF-8'); ?> 600w, <?php echo htmlspecialchars($webpFull, ENT_QUOTES, 'UTF-8'); ?> 1200w" sizes="(max-width: 768px) 100vw, 33vw" type="image/webp">
+                                        <img src="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>"
+                                             alt="Shakuntlam Global School Gallery Image <?php echo (int)($index + 1); ?>"
+                                             width="<?php echo $imgW; ?>"
+                                             height="<?php echo $imgH; ?>"
+                                             loading="lazy"
+                                             decoding="async">
+                                    </picture>
+                                <?php else: ?>
+                                    <img src="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>"
+                                         alt="Shakuntlam Global School Gallery Image <?php echo (int)($index + 1); ?>"
+                                         width="<?php echo $imgW; ?>"
+                                         height="<?php echo $imgH; ?>"
+                                         loading="lazy"
+                                         decoding="async">
+                                <?php endif; ?>
                                 <span class="sgs-gallery-zoom" aria-hidden="true">
                                     <i class="fa-solid fa-magnifying-glass-plus"></i>
                                 </span>
@@ -247,7 +265,7 @@ if (is_dir($imageDirectory)) {
         <div class="sgs-container">
             <div class="sgs-footer-enquiry">
                 <div>
-                    <h3>Enroll your toddler TODAY for AY 2026–27</h3>
+                    <h2>Enroll your toddler TODAY for AY 2026–27</h2>
                     <p>Leave your email and our Jagatpura admissions team will reach out with details.</p>
                 </div>
                 <form class="sgs-footer-form" data-sgs-enquiry-form novalidate>
@@ -283,7 +301,7 @@ if (is_dir($imageDirectory)) {
                 </div>
 
                 <div class="sgs-footer-col">
-                    <h4>Quick Links</h4>
+                    <h3>Quick Links</h3>
                     <ul class="sgs-footer-links">
                         <li><a href="about.html">The School</a></li>
                         <li><a href="team.html">Management</a></li>
@@ -296,7 +314,7 @@ if (is_dir($imageDirectory)) {
                 </div>
 
                 <div class="sgs-footer-col">
-                    <h4>Our Programs</h4>
+                    <h3>Our Programs</h3>
                     <ul class="sgs-footer-links">
                         <li><a href="little-nest.html">Little Nest (Day Care)</a></li>
                         <li><a href="sunshine-play-group.html">Sunshine (Play Group)</a></li>
@@ -309,7 +327,7 @@ if (is_dir($imageDirectory)) {
                 </div>
 
                 <div class="sgs-footer-col">
-                    <h4>School Hours</h4>
+                    <h3>School Hours</h3>
                     <div class="sgs-hours-card">
                         <strong>Monday – Saturday</strong>
                         <p>8:00 AM to 2:30 PM</p>
@@ -380,7 +398,7 @@ if (is_dir($imageDirectory)) {
         </div>
     </div>
 
-    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/app.min.js" defer></script>
 </body>
 
 </html>

@@ -779,8 +779,8 @@ textarea {
 }
 
 .sgs-trust-chip i {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   background: var(--white);
   border: 1px solid var(--border-light);
@@ -935,8 +935,8 @@ textarea {
 }
 
 .sgs-slider-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--white-border);
   background: var(--white-soft);
@@ -1225,6 +1225,7 @@ textarea {
 }
 
 .sgs-activity-body h3,
+.sgs-team-body h2,
 .sgs-team-body h3,
 .sgs-blog-body h2 {
   font-size: 1.25rem;
@@ -2256,6 +2257,7 @@ textarea {
   margin-bottom: var(--space-8);
 }
 
+.sgs-footer-enquiry h2,
 .sgs-footer-enquiry h3 {
   color: var(--white);
   font-size: 1.3rem;
@@ -2365,8 +2367,8 @@ textarea {
 }
 
 .sgs-footer-socials a {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--white-soft);
   color: var(--white);
@@ -2381,6 +2383,7 @@ textarea {
   transform: translateY(-2px);
 }
 
+.sgs-footer-col h3,
 .sgs-footer-col h4 {
   color: var(--white);
   font-size: 16px;
