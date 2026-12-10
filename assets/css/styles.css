@@ -2268,7 +2268,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1 1 360px;
+  flex: 1 1 280px;
+  width: 100%;
   max-width: 480px;
 }
 
@@ -2727,6 +2728,11 @@ textarea {
   .sgs-form-card { padding: var(--space-5); }
   .sgs-footer-form-row { flex-direction: column; }
   .sgs-logo img { width: 175px; height: 35px; }
+}
+
+@media (max-width: 480px) {
+  .sgs-quickfacts-grid,
+  .sgs-counters-row { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
