@@ -19,38 +19,28 @@
 
     <link rel="shortcut icon" type="image/x-icon" href="assets/images/fav.png">
 
-    <!-- Typography: Plus Jakarta Sans + Inter -->
+    <!-- Typography: Fredoka (Display) + Nunito (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 
-    <!-- Icons & Scoped Design System -->
+    <!-- Icons & Design System -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/sgs-revamp.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
 </head>
-<body class="sgs-body">
-    <a class="sgs-skip-link" href="#main-content">Skip to main content</a>
+<body class="page-shining-star">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Top Utility Bar -->
     <div class="sgs-topbar">
         <div class="sgs-container sgs-topbar-inner">
             <ul class="sgs-topbar-list">
-                <li>
-                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    <span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span>
-                </li>
-                <li>
-                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                    <span>Mon – Sat: 8:00 AM – 2:30 PM</span>
-                </li>
-                <li>
-                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                    <a href="tel:+919680064166">+91 96800 64166</a>
-                </li>
-                <li>
-                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                    <a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a>
-                </li>
+                <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span></li>
+                <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Mon – Sat: 8:00 AM – 2:30 PM</span></li>
+                <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919680064166">+91 96800 64166</a></li>
+                <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
             </ul>
             <div class="sgs-topbar-socials">
                 <a href="https://wa.me/919680064166" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -61,7 +51,7 @@
         </div>
     </div>
 
-    <!-- Unified Sticky Header -->
+    <!-- Sticky Header -->
     <header class="sgs-header" data-sgs-header>
         <div class="sgs-container sgs-header-inner">
             <a href="index.html" class="sgs-logo" aria-label="Shakuntlam Global School Home">
@@ -70,9 +60,7 @@
 
             <nav class="sgs-nav" aria-label="Main navigation">
                 <ul class="sgs-nav-list">
-                    <li class="sgs-nav-item">
-                        <a class="sgs-nav-link" href="index.html">Home</a>
-                    </li>
+                    <li class="sgs-nav-item"><a class="sgs-nav-link" href="index.html">Home</a></li>
                     <li class="sgs-nav-item has-dropdown">
                         <a class="sgs-nav-link" href="about.html" aria-haspopup="true">About <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
                         <ul class="sgs-dropdown">
@@ -88,11 +76,10 @@
                             <li><a href="blossom-nursery.html"><span>Blossom (Nursery)</span><span class="sgs-age-tag">3+ yrs</span></a></li>
                             <li><a href="rainbow-junior-kg.html"><span>Rainbow (Junior KG)</span><span class="sgs-age-tag">4+ yrs</span></a></li>
                             <li><a href="shining-star-senior-kg.html"><span>Shining Star (Senior KG)</span><span class="sgs-age-tag">5+ yrs</span></a></li>
-                            <li><a href="class-1st-2nd-3rd.html"><span>Foundation (Class 1st–6th)</span><span class="sgs-age-tag">6+ yrs</span></a></li>
-                            <li><a href="course.html"><span>All Programs Overview</span></a></li>
+                            <li><a href="class-1st-2nd-3rd.html"><span>Class 1st–6th</span><span class="sgs-age-tag">6+ yrs</span></a></li>
+                            <li><a href="course.html"><span>All Programs</span></a></li>
                         </ul>
                     </li>
-                    <li class="sgs-nav-item"><a class="sgs-nav-link" href="admission.html">Admissions</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="gallery.php">Gallery</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="faq.html">FAQ</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="blogs.html">Blogs</a></li>
@@ -101,7 +88,7 @@
             </nav>
 
             <div class="sgs-header-actions">
-                <a href="admission.html" class="sgs-btn sgs-btn--primary sgs-btn--sm">Admissions Open</a>
+                <a href="admission.html" class="sgs-btn sgs-btn--admission sgs-btn--sm">Admissions</a>
                 <button type="button" class="sgs-menu-toggle" data-sgs-drawer-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="sgs-mobile-drawer">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
@@ -109,7 +96,7 @@
         </div>
     </header>
 
-    <!-- Mobile Off-Canvas Drawer -->
+    <!-- Mobile Hamburger Drawer -->
     <div class="sgs-drawer-backdrop" data-sgs-drawer-backdrop></div>
     <aside id="sgs-mobile-drawer" class="sgs-drawer" data-sgs-drawer aria-hidden="true" aria-label="Mobile Navigation">
         <div class="sgs-drawer-head">
@@ -141,8 +128,8 @@
                     <li><a href="blossom-nursery.html">Blossom (Nursery)</a></li>
                     <li><a href="rainbow-junior-kg.html">Rainbow (Junior KG)</a></li>
                     <li><a href="shining-star-senior-kg.html">Shining Star (Senior KG)</a></li>
-                    <li><a href="class-1st-2nd-3rd.html">Foundation (Class 1st–6th)</a></li>
-                    <li><a href="course.html">All Programs Overview</a></li>
+                    <li><a href="class-1st-2nd-3rd.html">Class 1st to 6th</a></li>
+                    <li><a href="course.html">All Programs</a></li>
                 </ul>
             </li>
             <li><a class="sgs-drawer-link" href="admission.html">Admissions</a></li>
@@ -152,13 +139,12 @@
             <li><a class="sgs-drawer-link" href="contact.html">Contact Us</a></li>
         </ul>
         <div class="sgs-drawer-cta">
-            <a href="admission.html" class="sgs-btn sgs-btn--primary">Apply for Admission</a>
-            <a href="tel:+919680064166" class="sgs-btn sgs-btn--secondary"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 96800 64166</a>
+            <a href="admission.html" class="sgs-btn sgs-btn--admission">Admissions Enquiry</a>
+            <a href="tel:+919680064166" class="sgs-btn sgs-btn--primary"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 96800 64166</a>
         </div>
     </aside>
 
     <main id="main-content">
-        <!-- Program Hero -->
         <section class="sgs-page-hero">
             <div class="sgs-container">
                 <nav class="sgs-breadcrumb" aria-label="Breadcrumb">
@@ -170,82 +156,67 @@
                 </nav>
                 <div class="sgs-page-hero-grid">
                     <div class="sgs-page-hero-copy">
-                        <span class="sgs-eyebrow"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Kindergarten • UKG</span>
+                        <span class="sgs-badge sgs-badge--accent"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Senior KG (UKG)</span>
                         <h1 class="sgs-page-title">Shining Star (Senior KG)</h1>
-                        <p class="sgs-page-lead">Developing routine ownership, independent decision-making, fluent reading, and arithmetic readiness for a confident step into Grade 1.</p>
+                        <p class="sgs-page-lead">Helping children participate in routines, make independent decisions, and enter first grade with confidence in reading, math, and communication.</p>
                     </div>
                     <div class="sgs-page-hero-actions">
-                        <a href="admission.html" class="sgs-btn sgs-btn--primary">Apply for This Program <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-btn sgs-btn--secondary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>
+                        <a href="admission.html" class="sgs-btn sgs-btn--admission">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-btn sgs-btn--secondary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
                     </div>
                 </div>
-
-                <!-- Quick-Facts Bar -->
-                <div class="sgs-quickfacts-wrap">
-                    <div class="sgs-quickfacts-grid">
+                <div class="sgs-quickfacts-grid sgs-stagger">
                     <div class="sgs-quickfact-card">
                         <span class="sgs-quickfact-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
-                        <div>
-                            <span class="sgs-quickfact-label">Level</span>
-                            <span class="sgs-quickfact-val">Senior KG (UKG)</span>
-                        </div>
+                        <div><span class="sgs-quickfact-label">Level</span><span class="sgs-quickfact-val">Senior KG</span></div>
                     </div>
                     <div class="sgs-quickfact-card">
                         <span class="sgs-quickfact-icon" aria-hidden="true"><i class="fa-solid fa-calendar"></i></span>
-                        <div>
-                            <span class="sgs-quickfact-label">Age Group</span>
-                            <span class="sgs-quickfact-val">5+ Years</span>
-                        </div>
+                        <div><span class="sgs-quickfact-label">Age Group</span><span class="sgs-quickfact-val">5+ Years</span></div>
                     </div>
                     <div class="sgs-quickfact-card">
                         <span class="sgs-quickfact-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
-                        <div>
-                            <span class="sgs-quickfact-label">Timings</span>
-                            <span class="sgs-quickfact-val">8:00 AM – 2:30 PM</span>
-                        </div>
+                        <div><span class="sgs-quickfact-label">Time</span><span class="sgs-quickfact-val">8:00 AM – 2:30 PM</span></div>
                     </div>
                     <div class="sgs-quickfact-card">
                         <span class="sgs-quickfact-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
-                        <div>
-                            <span class="sgs-quickfact-label">Milestone</span>
-                            <span class="sgs-quickfact-val">Foundation Completion</span>
-                        </div>
-                    </div>
+                        <div><span class="sgs-quickfact-label">Certificate</span><span class="sgs-quickfact-val">Foundation Completion</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Program Content & Sticky Inquiry Sidebar -->
-        <section class="sgs-section">
+        <div class="sgs-wave-divider sgs-wave-divider--cream"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+
+        <section class="sgs-section sgs-section--cream">
             <div class="sgs-container">
                 <div class="sgs-program-layout">
                     <div class="sgs-program-main">
-                        <div class="sgs-program-hero-media">
-                            <img src="assets/images/seniorkgimage.jpeg" alt="Shining Star Senior KG classroom activity" width="1600" height="900" fetchpriority="high">
+                        <div class="sgs-program-hero-media sgs-reveal">
+                            <img src="assets/images/seniorkgimage.jpeg" alt="Shining Star Senior KG" width="1600" height="900" fetchpriority="high">
 
                         </div>
 
-                        <div class="sgs-content-card">
-                            <h2>Program Overview</h2>
-                            <p>At this stage, children connect prior knowledge with new discoveries—learning to participate in daily routines, make thoughtful decisions, and plan ahead independently.</p>
-                            <p>We present our curriculum across reading & language, craft, mathematics, environmental studies, and physical fitness in an engaging format that ensures every child enters primary school with confidence and enthusiasm.</p>
+                        <div class="sgs-content-card sgs-reveal">
+                            <h2>Program Info &amp; Description</h2>
+                            <p>At this age children are making connections between what they know and what they are learning. Children are learning to participate in routines, demonstrate ability to make decisions, and plan ahead. Our Sr. KG program is designed to help children continue to make decisions on their own and in the classroom.</p>
+                            <p>We prepare our children for the next stage of their education while giving them a place to feel comfortable and safe to explore their interests. We present our unique curriculum of reading language, craft, mathematics, environmental studies, and physical fitness in an engaging way that encourages a lifelong love of learning. Our Sr. KG program prepares children to confidently enter first grade.</p>
 
-                            <h3>Curriculum Goals &amp; Learning Outcomes</h3>
+                            <h3>Overview &amp; Goals</h3>
                             <ul class="sgs-check-grid">
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Building &amp; enhancing vocabulary</span></li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Developing fluent reading skills</span></li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Arithmetic calculation foundations</span></li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Full primary school readiness</span></li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Participating responsibly in routines</span></li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Decision making &amp; planning ahead</span></li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Integrated language &amp; math mastery</span></li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Develop reading skill</span></li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Develop arithmetic calculation</span></li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Prepare child for Primary School</span></li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Learning to participate in routines</span></li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Make decisions and plan ahead</span></li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Curriculum of language &amp; mathematics</span></li>
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Environmental studies &amp; physical fitness</span></li>
                             </ul>
 
-                            <h3>Daily Activities &amp; Experiences</h3>
+                            <h3>Key Activities</h3>
                             <ul class="sgs-activity-pills">
-                                <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Hand &amp; Eye Coordination</span></li>
+                                <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Hand and Eye Coordination</span></li>
                                 <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Bird Feeder &amp; Paper Cuttings</span></li>
                                 <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Rhythm Time &amp; Science Time</span></li>
                                 <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Stage Exposure &amp; Theatre Time</span></li>
@@ -253,42 +224,59 @@
                                 <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Sports Time &amp; Organic Time</span></li>
                                 <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i><span>Cooking Without Fire</span></li>
                             </ul>
+
+                            <h3>Daily Routine Flow</h3>
+                            <ul class="sgs-routine-list">
+                                <li class="sgs-routine-item">
+                                    <strong>Routine Planning &amp; Vocabulary</strong>
+                                    <span>Independent morning routines, vocabulary building, and reading practice.</span>
+                                </li>
+                                <li class="sgs-routine-item">
+                                    <strong>Arithmetic &amp; EVS Sessions</strong>
+                                    <span>Structured arithmetic calculations and environmental studies exploration.</span>
+                                </li>
+                                <li class="sgs-routine-item">
+                                    <strong>Creative Craft &amp; Theatre</strong>
+                                    <span>Paper cuttings, building blocks, science time, and stage exposure.</span>
+                                </li>
+                                <li class="sgs-routine-item">
+                                    <strong>Sports, Organic Time &amp; Fitness</strong>
+                                    <span>Physical fitness, outdoor sports, and hands-on life skills.</span>
+                                </li>
+                            </ul>
                         </div>
 
-                        <div class="sgs-educator-card">
-                            <div class="sgs-educator-avatar">
-                                <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
-                            </div>
+                        <div class="sgs-educator-card sgs-reveal">
+                            <div class="sgs-educator-avatar"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div>
                             <div>
-                                <span class="sgs-team-role">Senior KG Educator</span>
-                                <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">Senior KG Mentor</h3>
-                                <p style="font-size: 14.5px; color: var(--sgs-ink-muted);">Our teachers present our unique curriculum in an engaging way that encourages confidence, independence, and a lifelong love of learning.</p>
+                                <span class="sgs-tag">Senior KG Mentor</span>
+                                <h3 class="sgs-h3-sm">Class Teacher</h3>
+                                <p>Our teachers present our unique curriculum in an engaging way that encourages a lifelong love of learning and confidence.</p>
                             </div>
                         </div>
                     </div>
 
-                    <aside class="sgs-program-sidebar" aria-label="Program Admissions Sidebar">
+                    <aside class="sgs-program-sidebar" aria-label="Admissions and Program Links">
                         <div class="sgs-sidebar-card">
-                            <span class="sgs-eyebrow sgs-eyebrow--green">AY 2026–27 Open</span>
-                            <h3>Enquire for Shining Star (Senior KG)</h3>
-                            <p>Book a parent interaction or submit an admission enquiry for our Jagatpura, Jaipur campus.</p>
+                            <span class="sgs-badge sgs-badge--green">Admissions Open AY 2026–27</span>
+                            <h3>Enroll in Shining Star (Senior KG)</h3>
+                            <p>Submit an admission enquiry online or talk directly with our Jagatpura school counselors.</p>
                             <div class="sgs-sidebar-actions">
-                                <a href="admission.html" class="sgs-btn sgs-btn--primary">Fill Admission Form <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                                <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-btn sgs-btn--secondary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Admissions</a>
+                                <a href="admission.html" class="sgs-btn sgs-btn--admission">Admission Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-btn sgs-btn--secondary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
                                 <a href="tel:+919680064166" class="sgs-btn sgs-btn--secondary"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 96800 64166</a>
                             </div>
                         </div>
 
                         <div class="sgs-sidebar-card">
-                            <h3>All Shakuntlam Programs</h3>
-                            <p>Explore age-wise stages from Day Care through Class 6th.</p>
+                            <h3>Explore Other Programs</h3>
                             <ul class="sgs-program-switcher">
                                 <li><a href="little-nest.html" class=""><span>Little Nest (Day Care)</span><span>1.8–8 yrs</span></a></li>
                                 <li><a href="sunshine-play-group.html" class=""><span>Sunshine (Play Group)</span><span>1.8+ yrs</span></a></li>
                                 <li><a href="blossom-nursery.html" class=""><span>Blossom (Nursery)</span><span>3+ yrs</span></a></li>
                                 <li><a href="rainbow-junior-kg.html" class=""><span>Rainbow (Junior KG)</span><span>4+ yrs</span></a></li>
                                 <li><a href="shining-star-senior-kg.html" class="is-current"><span>Shining Star (Senior KG)</span><span>5+ yrs</span></a></li>
-                                <li><a href="class-1st-2nd-3rd.html" class=""><span>Foundation (Class 1st–6th)</span><span>6+ yrs</span></a></li>
+                                <li><a href="class-1st-2nd-3rd.html" class=""><span>Class 1st to 6th</span><span>6+ yrs</span></a></li>
                             </ul>
                         </div>
                     </aside>
@@ -296,17 +284,18 @@
             </div>
         </section>
 
-        <!-- Campus Photo Strip -->
-        <section class="sgs-section sgs-section--alt">
+        <div class="sgs-wave-divider sgs-wave-divider--white"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+
+        <section class="sgs-section sgs-section--white">
             <div class="sgs-container">
-                <div class="sgs-gallery-head">
+                <div class="sgs-section-row-head sgs-reveal">
                     <div class="sgs-section-head">
-                        <span class="sgs-eyebrow"><i class="fa-solid fa-images" aria-hidden="true"></i> Classroom &amp; Campus Life</span>
-                        <h2 class="sgs-section-title">Inside Shakuntlam Global School</h2>
+                        <span class="sgs-badge"><i class="fa-solid fa-images" aria-hidden="true"></i> Campus Life</span>
+                        <h2 class="sgs-section-title">Photos From <span class="sgs-highlight">Shakuntlam</span></h2>
                     </div>
                     <a href="gallery.php" class="sgs-btn sgs-btn--secondary sgs-btn--sm">Full Photo Gallery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
-                <div class="sgs-photo-strip">
+                <div class="sgs-photo-strip sgs-stagger">
                     <button type="button" class="sgs-photo-strip-item" data-sgs-lightbox-src="assets/images/stageshow.jpg" data-sgs-lightbox-alt="Theatre and stage confidence">
                         <img src="assets/images/stageshow.jpg" alt="Theatre and stage confidence" width="1200" height="800" loading="lazy" decoding="async">
                     </button>
@@ -323,42 +312,39 @@
             </div>
         </section>
 
-        <section class="sgs-cta-section">
+        <section class="sgs-section sgs-section--cream">
             <div class="sgs-container">
-                <div class="sgs-cta-box">
+                <div class="sgs-cta-box sgs-reveal">
                     <div class="sgs-cta-copy">
-                        <span class="sgs-eyebrow">AY 2026–27 Admissions Open</span>
-                        <h2>Ready to Visit Shakuntlam Global School?</h2>
-                        <p>Meet our educators at C-122 Chandra Gupt Nagar, Jagatpura, Jaipur or submit an admission enquiry online.</p>
+                        <span class="sgs-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> AY 2026–27 Admissions Open</span>
+                        <h2>Give Your Child a Joyful, Confident Start</h2>
+                        <p>Visit C-122 Chandra Gupt Nagar, Jagatpura, Jaipur or submit an admission enquiry online.</p>
                     </div>
                     <div class="sgs-cta-actions">
-                        <a href="admission.html" class="sgs-btn sgs-btn--white">
-                            Apply for Admission <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-btn sgs-btn--outline-white">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us
-                        </a>
+                        <a href="admission.html" class="sgs-btn sgs-btn--admission">Admission Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="contact.html" class="sgs-btn sgs-btn--outline-white">Visit Campus</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Unified Footer -->
+    <div class="sgs-wave-divider sgs-wave-divider--navy"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+    <!-- Consistent Navy Footer -->
     <footer class="sgs-footer">
         <div class="sgs-container">
             <div class="sgs-footer-enquiry">
-                <div class="sgs-footer-enquiry-copy">
+                <div>
                     <h3>Enroll your toddler TODAY for AY 2026–27</h3>
-                    <p>Leave your email and our Jagatpura admissions team will send program &amp; fee details.</p>
+                    <p>Leave your email and our Jagatpura admissions team will reach out with details.</p>
                 </div>
                 <form class="sgs-footer-form" data-sgs-enquiry-form novalidate>
                     <input type="hidden" name="_subject" value="New AY 2026-27 Quick Enquiry">
                     <input type="hidden" name="_captcha" value="false">
                     <div class="sgs-footer-form-row">
-                        <label for="footer-email" class="sgs-sr-only">Email Address</label>
-                        <input id="footer-email" type="email" name="email" placeholder="Enter parent's email address" required>
-                        <button type="submit" class="sgs-btn sgs-btn--primary sgs-btn--sm">Enquiry Now</button>
+                        <label for="footer-email" class="sr-only">Email Address</label>
+                        <input id="footer-email" type="email" name="email" placeholder="Enter Your Email" required>
+                        <button type="submit" class="sgs-btn sgs-btn--admission sgs-btn--sm">Enquiry Now</button>
                     </div>
                     <div class="sgs-form-status" data-sgs-form-status aria-live="polite"></div>
                 </form>
@@ -366,12 +352,12 @@
 
             <div class="sgs-footer-grid">
                 <div class="sgs-footer-brand">
-                    <a href="index.html" aria-label="Shakuntlam Global School">
+                    <a href="index.html" class="sgs-footer-logo-wrap" aria-label="Shakuntlam Global School">
                         <img src="assets/images/logo/shakuntlamlogo.png" alt="Shakuntlam Global School" width="968" height="193" loading="lazy" decoding="async">
                     </a>
-                    <p>Shakuntlam Global School is a nurturing foundation school from Day Care and Play Group to Class 6th+ in Jagatpura, Jaipur.</p>
+                    <p>Shakuntlam Global School is a foundation school from Play Group to Class 8th in Jaipur.</p>
                     <ul class="sgs-footer-contact">
-                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span></li>
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener">C-122 Chandra Gupt Nagar, Jagatpura, Jaipur (View Map)</a></li>
                         <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919680064166">+91 96800 64166</a></li>
                         <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+918764242705">+91 87642 42705</a></li>
                         <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
@@ -388,11 +374,11 @@
                     <h4>Quick Links</h4>
                     <ul class="sgs-footer-links">
                         <li><a href="about.html">The School</a></li>
-                        <li><a href="team.html">Our Management</a></li>
+                        <li><a href="team.html">Management</a></li>
                         <li><a href="admission.html">Admissions</a></li>
-                        <li><a href="gallery.php">Photo Gallery</a></li>
-                        <li><a href="faq.html">Parent FAQ</a></li>
-                        <li><a href="blogs.html">Blogs &amp; Tips</a></li>
+                        <li><a href="gallery.php">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blogs.html">Blogs</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
@@ -405,16 +391,16 @@
                         <li><a href="blossom-nursery.html">Blossom (Nursery)</a></li>
                         <li><a href="rainbow-junior-kg.html">Rainbow (Junior KG)</a></li>
                         <li><a href="shining-star-senior-kg.html">Shining Star (Senior KG)</a></li>
-                        <li><a href="class-1st-2nd-3rd.html">Foundation (Class 1st–6th)</a></li>
-                        <li><a href="course.html">All Programs Overview</a></li>
+                        <li><a href="class-1st-2nd-3rd.html">Class 1st to 6th</a></li>
+                        <li><a href="course.html">All Programs</a></li>
                     </ul>
                 </div>
 
                 <div class="sgs-footer-col">
-                    <h4>Campus Hours</h4>
+                    <h4>School Hours</h4>
                     <div class="sgs-hours-card">
-                        <strong>School &amp; Office Hours</strong>
-                        <p>Monday – Saturday<br>8:00 AM to 2:30 PM</p>
+                        <strong>Monday – Saturday</strong>
+                        <p>8:00 AM to 2:30 PM</p>
                         <div class="sgs-hours-note">
                             <strong>Little Nest Day Care</strong>
                             <span>8:00 AM to 6:00 PM</span>
@@ -424,8 +410,8 @@
             </div>
 
             <div class="sgs-footer-bottom">
-                <p>Copyright &copy; 2026 Shakuntlam Global School. All rights reserved.</p>
-                <p>Smart Kids Smart Planet &bull; Jagatpura, Jaipur</p>
+                <p>Copyright &copy; 2026 Shakuntlam Global School. Smart Kids Smart Planet.</p>
+                <p><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Open Campus Location in Google Maps</a></p>
             </div>
         </div>
     </footer>
@@ -436,50 +422,53 @@
             <i class="fa-solid fa-phone" aria-hidden="true"></i>
             <span>+91 96800 64166</span>
         </a>
-        <a href="admission.html" class="sgs-float-pill sgs-float-pill--apply">
-            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-            <span>Apply Now</span>
-        </a>
         <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-float-pill sgs-float-pill--wa">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             <span>WhatsApp</span>
         </a>
     </div>
 
-    <!-- Mobile Sticky Bottom Bar -->
-    <nav class="sgs-mobile-bar" aria-label="Mobile Quick Actions">
-        <div class="sgs-mobile-bar-grid">
-            <a href="tel:+919680064166" class="sgs-mb-call"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
-            <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-mb-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-            <a href="admission.html" class="sgs-mb-apply"><i class="fa-solid fa-file-pen" aria-hidden="true"></i> Apply Now</a>
-        </div>
-    </nav>
+    <!-- Floating Call & WhatsApp Buttons on Mobile -->
+    <div class="sgs-mobile-fab" aria-label="Mobile Quick Contact">
+        <a href="tel:+919680064166" class="sgs-fab-btn sgs-fab-btn--call" aria-label="Call Shakuntlam Global School">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i><span>Call</span>
+        </a>
+        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-fab-btn sgs-fab-btn--wa" aria-label="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>
+        </a>
+    </div>
 
-    <!-- Virtual Tour / Program Video Modal -->
+    <!-- Video Tour Modal -->
     <div class="sgs-modal" data-sgs-video-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Campus Video">
         <div class="sgs-modal-dialog">
             <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close video">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
             <div class="sgs-modal-video">
-                <iframe src="" title="Shakuntlam Global School Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="" title="Shakuntlam Global School Virtual Tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- Image Lightbox Modal -->
-    <div class="sgs-modal" data-sgs-img-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <!-- Image Lightbox (Keyboard Arrows + Esc + Touch Swipe) -->
+    <div class="sgs-modal" data-sgs-img-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
         <div class="sgs-modal-dialog">
-            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close image">
+            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close lightbox">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--prev" data-sgs-lb-prev aria-label="Previous photo">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--next" data-sgs-lb-next aria-label="Next photo">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
             <div class="sgs-modal-img-wrap">
-                <img src="" alt="Campus Photo">
+                <img src="assets/images/fav.png" alt="Campus Photo" width="1200" height="800">
             </div>
         </div>
     </div>
 
-    <script src="assets/js/sgs-revamp.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
 </body>
 
 </html>

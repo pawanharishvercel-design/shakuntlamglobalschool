@@ -31,51 +31,41 @@ if (is_dir($imageDirectory)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Photo Gallery | Life at Shakuntlam Global School, Jaipur</title>
-    <meta name="description" content="Take a look at the vibrant life at Shakuntlam Global School. Explore our gallery featuring school events, classroom activities, sports, and creative projects.">
+    <meta name="description" content="Take a look at the vibrant life at Shakuntlam Global School. Explore our gallery featuring school events, classroom activities, sports, and creative projects by our talented students.">
     <link rel="canonical" href="https://shakuntlamglobalschool.com/gallery.php">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shakuntlam Global School">
     <meta property="og:title" content="Photo Gallery | Life at Shakuntlam Global School, Jaipur">
-    <meta property="og:description" content="Take a look at the vibrant life at Shakuntlam Global School. Explore our gallery featuring school events, classroom activities, sports, and creative projects.">
+    <meta property="og:description" content="Take a look at the vibrant life at Shakuntlam Global School. Explore our gallery featuring school events, classroom activities, sports, and creative projects by our talented students.">
     <meta property="og:url" content="https://shakuntlamglobalschool.com/gallery.php">
     <meta property="og:image" content="https://shakuntlamglobalschool.com/assets/images/banner/homehero1.png">
 
     <link rel="shortcut icon" type="image/x-icon" href="assets/images/fav.png">
 
-    <!-- Typography: Plus Jakarta Sans + Inter -->
+    <!-- Typography: Fredoka (Display) + Nunito (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 
-    <!-- Icons & Scoped Design System -->
+    <!-- Icons & Design System -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/sgs-revamp.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
 </head>
-<body class="sgs-body">
-    <a class="sgs-skip-link" href="#main-content">Skip to main content</a>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Top Utility Bar -->
     <div class="sgs-topbar">
         <div class="sgs-container sgs-topbar-inner">
             <ul class="sgs-topbar-list">
-                <li>
-                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    <span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span>
-                </li>
-                <li>
-                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                    <span>Mon – Sat: 8:00 AM – 2:30 PM</span>
-                </li>
-                <li>
-                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                    <a href="tel:+919680064166">+91 96800 64166</a>
-                </li>
-                <li>
-                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                    <a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a>
-                </li>
+                <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span></li>
+                <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Mon – Sat: 8:00 AM – 2:30 PM</span></li>
+                <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919680064166">+91 96800 64166</a></li>
+                <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
             </ul>
             <div class="sgs-topbar-socials">
                 <a href="https://wa.me/919680064166" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -86,7 +76,7 @@ if (is_dir($imageDirectory)) {
         </div>
     </div>
 
-    <!-- Unified Sticky Header -->
+    <!-- Sticky Header -->
     <header class="sgs-header" data-sgs-header>
         <div class="sgs-container sgs-header-inner">
             <a href="index.html" class="sgs-logo" aria-label="Shakuntlam Global School Home">
@@ -95,9 +85,7 @@ if (is_dir($imageDirectory)) {
 
             <nav class="sgs-nav" aria-label="Main navigation">
                 <ul class="sgs-nav-list">
-                    <li class="sgs-nav-item">
-                        <a class="sgs-nav-link" href="index.html">Home</a>
-                    </li>
+                    <li class="sgs-nav-item"><a class="sgs-nav-link" href="index.html">Home</a></li>
                     <li class="sgs-nav-item has-dropdown">
                         <a class="sgs-nav-link" href="about.html" aria-haspopup="true">About <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
                         <ul class="sgs-dropdown">
@@ -113,11 +101,10 @@ if (is_dir($imageDirectory)) {
                             <li><a href="blossom-nursery.html"><span>Blossom (Nursery)</span><span class="sgs-age-tag">3+ yrs</span></a></li>
                             <li><a href="rainbow-junior-kg.html"><span>Rainbow (Junior KG)</span><span class="sgs-age-tag">4+ yrs</span></a></li>
                             <li><a href="shining-star-senior-kg.html"><span>Shining Star (Senior KG)</span><span class="sgs-age-tag">5+ yrs</span></a></li>
-                            <li><a href="class-1st-2nd-3rd.html"><span>Foundation (Class 1st–6th)</span><span class="sgs-age-tag">6+ yrs</span></a></li>
-                            <li><a href="course.html"><span>All Programs Overview</span></a></li>
+                            <li><a href="class-1st-2nd-3rd.html"><span>Class 1st–6th</span><span class="sgs-age-tag">6+ yrs</span></a></li>
+                            <li><a href="course.html"><span>All Programs</span></a></li>
                         </ul>
                     </li>
-                    <li class="sgs-nav-item"><a class="sgs-nav-link" href="admission.html">Admissions</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link is-active" href="gallery.php">Gallery</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="faq.html">FAQ</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="blogs.html">Blogs</a></li>
@@ -126,7 +113,7 @@ if (is_dir($imageDirectory)) {
             </nav>
 
             <div class="sgs-header-actions">
-                <a href="admission.html" class="sgs-btn sgs-btn--primary sgs-btn--sm">Admissions Open</a>
+                <a href="admission.html" class="sgs-btn sgs-btn--admission sgs-btn--sm">Admissions</a>
                 <button type="button" class="sgs-menu-toggle" data-sgs-drawer-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="sgs-mobile-drawer">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
@@ -134,7 +121,7 @@ if (is_dir($imageDirectory)) {
         </div>
     </header>
 
-    <!-- Mobile Off-Canvas Drawer -->
+    <!-- Mobile Hamburger Drawer -->
     <div class="sgs-drawer-backdrop" data-sgs-drawer-backdrop></div>
     <aside id="sgs-mobile-drawer" class="sgs-drawer" data-sgs-drawer aria-hidden="true" aria-label="Mobile Navigation">
         <div class="sgs-drawer-head">
@@ -166,8 +153,8 @@ if (is_dir($imageDirectory)) {
                     <li><a href="blossom-nursery.html">Blossom (Nursery)</a></li>
                     <li><a href="rainbow-junior-kg.html">Rainbow (Junior KG)</a></li>
                     <li><a href="shining-star-senior-kg.html">Shining Star (Senior KG)</a></li>
-                    <li><a href="class-1st-2nd-3rd.html">Foundation (Class 1st–6th)</a></li>
-                    <li><a href="course.html">All Programs Overview</a></li>
+                    <li><a href="class-1st-2nd-3rd.html">Class 1st to 6th</a></li>
+                    <li><a href="course.html">All Programs</a></li>
                 </ul>
             </li>
             <li><a class="sgs-drawer-link" href="admission.html">Admissions</a></li>
@@ -177,8 +164,8 @@ if (is_dir($imageDirectory)) {
             <li><a class="sgs-drawer-link" href="contact.html">Contact Us</a></li>
         </ul>
         <div class="sgs-drawer-cta">
-            <a href="admission.html" class="sgs-btn sgs-btn--primary">Apply for Admission</a>
-            <a href="tel:+919680064166" class="sgs-btn sgs-btn--secondary"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 96800 64166</a>
+            <a href="admission.html" class="sgs-btn sgs-btn--admission">Admissions Enquiry</a>
+            <a href="tel:+919680064166" class="sgs-btn sgs-btn--primary"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 96800 64166</a>
         </div>
     </aside>
 
@@ -192,28 +179,35 @@ if (is_dir($imageDirectory)) {
                 </nav>
                 <div class="sgs-page-hero-grid">
                     <div class="sgs-page-hero-copy">
-                        <span class="sgs-eyebrow sgs-eyebrow--green"><i class="fa-solid fa-images" aria-hidden="true"></i> Campus Memories</span>
-                        <h1 class="sgs-page-title">School Photo Gallery</h1>
-                        <p class="sgs-page-lead">Moments of learning, creativity, stage performances, and celebrations at Shakuntlam Global School, Jagatpura.</p>
+                        <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-images" aria-hidden="true"></i> Campus Memories</span>
+                        <h1 class="sgs-page-title">School Gallery</h1>
+                        <p class="sgs-page-lead">Moments from school events, classroom activities, sports, and creative projects at Shakuntlam Global School.</p>
                     </div>
                     <div class="sgs-page-hero-actions">
-                        <a href="admission.html" class="sgs-btn sgs-btn--primary">Apply for Admission</a>
+                        <a href="admission.html" class="sgs-btn sgs-btn--admission">Admissions</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="sgs-section">
+        <section class="sgs-section sgs-section--cream">
             <div class="sgs-container">
                 <?php if (!empty($images)): ?>
-                    <div class="sgs-gallery-grid">
+                    <div class="sgs-gallery-grid sgs-stagger">
                         <?php foreach ($images as $index => $url): ?>
+                            <?php
+                            $sizeInfo = @getimagesize($url);
+                            $imgW = $sizeInfo ? (int)$sizeInfo[0] : 1200;
+                            $imgH = $sizeInfo ? (int)$sizeInfo[1] : 900;
+                            ?>
                             <button type="button"
                                 class="sgs-gallery-card"
                                 data-sgs-lightbox-src="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>"
-                                data-sgs-lightbox-alt="Shakuntlam Global School Campus Photo <?php echo (int)($index + 1); ?>">
+                                data-sgs-lightbox-alt="Shakuntlam Global School Gallery Image <?php echo (int)($index + 1); ?>">
                                 <img src="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>"
-                                     alt="Shakuntlam Global School Campus Photo <?php echo (int)($index + 1); ?>"
+                                     alt="Shakuntlam Global School Gallery Image <?php echo (int)($index + 1); ?>"
+                                     width="<?php echo $imgW; ?>"
+                                     height="<?php echo $imgH; ?>"
                                      loading="lazy"
                                      decoding="async">
                                 <span class="sgs-gallery-zoom" aria-hidden="true">
@@ -223,49 +217,46 @@ if (is_dir($imageDirectory)) {
                         <?php endforeach; ?>
                     </div>
                 <?php else: ?>
-                    <div class="sgs-notice-box" style="text-align: center;">
-                        <p>Gallery images not found. Please ensure images exist in the <strong><?php echo htmlspecialchars($imageDirectory, ENT_QUOTES, 'UTF-8'); ?></strong> directory.</p>
+                    <div class="sgs-notice-box sgs-text-center">
+                        <p>Images not found. Please ensure images exist in the <strong><?php echo htmlspecialchars($imageDirectory, ENT_QUOTES, 'UTF-8'); ?></strong> directory.</p>
                     </div>
                 <?php endif; ?>
             </div>
         </section>
 
-        <section class="sgs-cta-section">
+        <section class="sgs-section sgs-section--cream">
             <div class="sgs-container">
-                <div class="sgs-cta-box">
+                <div class="sgs-cta-box sgs-reveal">
                     <div class="sgs-cta-copy">
-                        <span class="sgs-eyebrow">AY 2026–27 Admissions Open</span>
-                        <h2>Ready to Visit Shakuntlam Global School?</h2>
-                        <p>Meet our educators at C-122 Chandra Gupt Nagar, Jagatpura, Jaipur or submit an admission enquiry online.</p>
+                        <span class="sgs-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> AY 2026–27 Admissions Open</span>
+                        <h2>Give Your Child a Joyful, Confident Start</h2>
+                        <p>Visit C-122 Chandra Gupt Nagar, Jagatpura, Jaipur or submit an admission enquiry online.</p>
                     </div>
                     <div class="sgs-cta-actions">
-                        <a href="admission.html" class="sgs-btn sgs-btn--white">
-                            Apply for Admission <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-btn sgs-btn--outline-white">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us
-                        </a>
+                        <a href="admission.html" class="sgs-btn sgs-btn--admission">Admission Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="contact.html" class="sgs-btn sgs-btn--outline-white">Visit Campus</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Unified Footer -->
+    <div class="sgs-wave-divider sgs-wave-divider--navy"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+    <!-- Consistent Navy Footer -->
     <footer class="sgs-footer">
         <div class="sgs-container">
             <div class="sgs-footer-enquiry">
-                <div class="sgs-footer-enquiry-copy">
+                <div>
                     <h3>Enroll your toddler TODAY for AY 2026–27</h3>
-                    <p>Leave your email and our Jagatpura admissions team will send program &amp; fee details.</p>
+                    <p>Leave your email and our Jagatpura admissions team will reach out with details.</p>
                 </div>
                 <form class="sgs-footer-form" data-sgs-enquiry-form novalidate>
                     <input type="hidden" name="_subject" value="New AY 2026-27 Quick Enquiry">
                     <input type="hidden" name="_captcha" value="false">
                     <div class="sgs-footer-form-row">
-                        <label for="footer-email" class="sgs-sr-only">Email Address</label>
-                        <input id="footer-email" type="email" name="email" placeholder="Enter parent's email address" required>
-                        <button type="submit" class="sgs-btn sgs-btn--primary sgs-btn--sm">Enquiry Now</button>
+                        <label for="footer-email" class="sr-only">Email Address</label>
+                        <input id="footer-email" type="email" name="email" placeholder="Enter Your Email" required>
+                        <button type="submit" class="sgs-btn sgs-btn--admission sgs-btn--sm">Enquiry Now</button>
                     </div>
                     <div class="sgs-form-status" data-sgs-form-status aria-live="polite"></div>
                 </form>
@@ -273,12 +264,12 @@ if (is_dir($imageDirectory)) {
 
             <div class="sgs-footer-grid">
                 <div class="sgs-footer-brand">
-                    <a href="index.html" aria-label="Shakuntlam Global School">
+                    <a href="index.html" class="sgs-footer-logo-wrap" aria-label="Shakuntlam Global School">
                         <img src="assets/images/logo/shakuntlamlogo.png" alt="Shakuntlam Global School" width="968" height="193" loading="lazy" decoding="async">
                     </a>
-                    <p>Shakuntlam Global School is a nurturing foundation school from Day Care and Play Group to Class 6th+ in Jagatpura, Jaipur.</p>
+                    <p>Shakuntlam Global School is a foundation school from Play Group to Class 8th in Jaipur.</p>
                     <ul class="sgs-footer-contact">
-                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span></li>
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener">C-122 Chandra Gupt Nagar, Jagatpura, Jaipur (View Map)</a></li>
                         <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919680064166">+91 96800 64166</a></li>
                         <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+918764242705">+91 87642 42705</a></li>
                         <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
@@ -295,11 +286,11 @@ if (is_dir($imageDirectory)) {
                     <h4>Quick Links</h4>
                     <ul class="sgs-footer-links">
                         <li><a href="about.html">The School</a></li>
-                        <li><a href="team.html">Our Management</a></li>
+                        <li><a href="team.html">Management</a></li>
                         <li><a href="admission.html">Admissions</a></li>
-                        <li><a href="gallery.php">Photo Gallery</a></li>
-                        <li><a href="faq.html">Parent FAQ</a></li>
-                        <li><a href="blogs.html">Blogs &amp; Tips</a></li>
+                        <li><a href="gallery.php">Gallery</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blogs.html">Blogs</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
@@ -312,16 +303,16 @@ if (is_dir($imageDirectory)) {
                         <li><a href="blossom-nursery.html">Blossom (Nursery)</a></li>
                         <li><a href="rainbow-junior-kg.html">Rainbow (Junior KG)</a></li>
                         <li><a href="shining-star-senior-kg.html">Shining Star (Senior KG)</a></li>
-                        <li><a href="class-1st-2nd-3rd.html">Foundation (Class 1st–6th)</a></li>
-                        <li><a href="course.html">All Programs Overview</a></li>
+                        <li><a href="class-1st-2nd-3rd.html">Class 1st to 6th</a></li>
+                        <li><a href="course.html">All Programs</a></li>
                     </ul>
                 </div>
 
                 <div class="sgs-footer-col">
-                    <h4>Campus Hours</h4>
+                    <h4>School Hours</h4>
                     <div class="sgs-hours-card">
-                        <strong>School &amp; Office Hours</strong>
-                        <p>Monday – Saturday<br>8:00 AM to 2:30 PM</p>
+                        <strong>Monday – Saturday</strong>
+                        <p>8:00 AM to 2:30 PM</p>
                         <div class="sgs-hours-note">
                             <strong>Little Nest Day Care</strong>
                             <span>8:00 AM to 6:00 PM</span>
@@ -331,8 +322,8 @@ if (is_dir($imageDirectory)) {
             </div>
 
             <div class="sgs-footer-bottom">
-                <p>Copyright &copy; 2026 Shakuntlam Global School. All rights reserved.</p>
-                <p>Smart Kids Smart Planet &bull; Jagatpura, Jaipur</p>
+                <p>Copyright &copy; 2026 Shakuntlam Global School. Smart Kids Smart Planet.</p>
+                <p><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Open Campus Location in Google Maps</a></p>
             </div>
         </div>
     </footer>
@@ -343,50 +334,53 @@ if (is_dir($imageDirectory)) {
             <i class="fa-solid fa-phone" aria-hidden="true"></i>
             <span>+91 96800 64166</span>
         </a>
-        <a href="admission.html" class="sgs-float-pill sgs-float-pill--apply">
-            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-            <span>Apply Now</span>
-        </a>
         <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-float-pill sgs-float-pill--wa">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             <span>WhatsApp</span>
         </a>
     </div>
 
-    <!-- Mobile Sticky Bottom Bar -->
-    <nav class="sgs-mobile-bar" aria-label="Mobile Quick Actions">
-        <div class="sgs-mobile-bar-grid">
-            <a href="tel:+919680064166" class="sgs-mb-call"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
-            <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-mb-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-            <a href="admission.html" class="sgs-mb-apply"><i class="fa-solid fa-file-pen" aria-hidden="true"></i> Apply Now</a>
-        </div>
-    </nav>
+    <!-- Floating Call & WhatsApp Buttons on Mobile -->
+    <div class="sgs-mobile-fab" aria-label="Mobile Quick Contact">
+        <a href="tel:+919680064166" class="sgs-fab-btn sgs-fab-btn--call" aria-label="Call Shakuntlam Global School">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i><span>Call</span>
+        </a>
+        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-fab-btn sgs-fab-btn--wa" aria-label="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>
+        </a>
+    </div>
 
-    <!-- Virtual Tour / Program Video Modal -->
+    <!-- Video Tour Modal -->
     <div class="sgs-modal" data-sgs-video-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Campus Video">
         <div class="sgs-modal-dialog">
             <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close video">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
             <div class="sgs-modal-video">
-                <iframe src="" title="Shakuntlam Global School Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="" title="Shakuntlam Global School Virtual Tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- Image Lightbox Modal -->
-    <div class="sgs-modal" data-sgs-img-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <!-- Image Lightbox (Keyboard Arrows + Esc + Touch Swipe) -->
+    <div class="sgs-modal" data-sgs-img-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
         <div class="sgs-modal-dialog">
-            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close image">
+            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close lightbox">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--prev" data-sgs-lb-prev aria-label="Previous photo">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--next" data-sgs-lb-next aria-label="Next photo">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
             <div class="sgs-modal-img-wrap">
-                <img src="" alt="Campus Photo">
+                <img src="assets/images/fav.png" alt="Campus Photo" width="1200" height="800">
             </div>
         </div>
     </div>
 
-    <script src="assets/js/sgs-revamp.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
 </body>
 
 </html>

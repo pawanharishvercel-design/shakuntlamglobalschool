@@ -2741,3 +2741,15 @@ textarea {
     transform: none !important;
   }
 }
+
+/* Clean Layout Utilities (eliminates inline style attributes) */
+.sgs-btn--block { width: 100%; }
+.sgs-mt-5 { margin-top: var(--space-5); }
+.sgs-mb-4 { margin-bottom: var(--space-4); }
+.sgs-h2-sm { font-size: 1.75rem; }
+.sgs-h3-md { font-size: 1.45rem; }
+.sgs-h3-sm { font-size: 1.15rem; margin-bottom: 4px; }
+.sgs-max-900 { max-width: 900px; }
+.sgs-text-center { text-align: center; }
+.sgs-inline-link { color: var(--brand-blue-dark); font-weight: 700; margin-top: 6px; display: inline-block; }
+.sgs-inline-link:hover { text-decoration: underline; }
