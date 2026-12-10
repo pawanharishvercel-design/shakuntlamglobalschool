@@ -568,12 +568,14 @@ textarea {
   flex-direction: column;
   padding: var(--space-5);
   overflow-y: auto;
+  visibility: hidden;
   transform: translateX(100%);
-  transition: transform 0.3s var(--ease-smooth);
+  transition: transform 0.3s var(--ease-smooth), visibility 0.3s var(--ease-smooth);
   box-shadow: var(--shadow-lg);
 }
 
 .sgs-drawer.is-open {
+  visibility: visible;
   transform: translateX(0);
 }
 
@@ -694,35 +696,35 @@ textarea {
 
 .sgs-float-motif {
   position: absolute;
-  opacity: 0.24;
+  opacity: 0.14;
   animation: sgsDrift 7s ease-in-out infinite;
 }
 
 .sgs-float-motif--drop {
-  top: 10%;
-  left: 4%;
+  top: 6%;
+  left: 2%;
   color: var(--brand-blue);
   animation-delay: 0s;
 }
 
 .sgs-float-motif--bird {
-  top: 14%;
+  top: 8%;
   right: 46%;
   color: var(--brand-green-text);
   animation-delay: -2s;
 }
 
 .sgs-float-motif--star {
-  bottom: 14%;
-  left: 44%;
+  bottom: 6%;
+  left: 46%;
   color: var(--kid-yellow);
-  opacity: 0.45;
+  opacity: 0.28;
   animation-delay: -3.5s;
 }
 
 .sgs-float-motif--book {
-  bottom: 12%;
-  right: 4%;
+  bottom: 8%;
+  right: 2%;
   color: var(--brand-blue);
   animation-delay: -1.5s;
 }
@@ -806,6 +808,21 @@ textarea {
   margin-inline: auto;
 }
 
+.sgs-hero-frame picture,
+.sgs-campus-slide picture,
+.sgs-activity-media picture,
+.sgs-team-media picture,
+.sgs-blog-media picture,
+.sgs-program-hero-media picture,
+.sgs-photo-strip-item picture,
+.sgs-gallery-tile picture,
+.sgs-gallery-card picture,
+.sgs-split-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .sgs-hero-frame img {
   width: 100%;
   height: 100%;
@@ -837,6 +854,8 @@ textarea {
   align-items: center;
   justify-content: center;
   font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .sgs-hero-badge-card strong {
@@ -1263,6 +1282,8 @@ textarea {
 
 .sgs-gallery-tile,
 .sgs-gallery-card {
+  display: block;
+  width: 100%;
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1877,6 +1898,8 @@ textarea {
 }
 
 .sgs-photo-strip-item {
+  display: block;
+  width: 100%;
   border: 2px solid var(--border-light);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1921,9 +1944,18 @@ textarea {
 
 .sgs-form-layout {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: var(--space-7);
   align-items: start;
+}
+
+.sgs-form-layout > *,
+.sgs-program-layout > *,
+.sgs-why-grid > *,
+.sgs-faq-grid > *,
+.sgs-split-grid > *,
+.sgs-hero-grid > * {
+  min-width: 0;
 }
 
 .sgs-form-card {
@@ -1932,6 +1964,8 @@ textarea {
   border-radius: var(--radius-xl);
   padding: var(--space-7);
   box-shadow: var(--shadow-md);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sgs-form-card h2 {
@@ -1954,6 +1988,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .sgs-field--full {
@@ -1971,6 +2006,8 @@ textarea {
 .sgs-field select,
 .sgs-field textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 52px;
   padding: 12px 16px;
   border-radius: var(--radius-sm);
@@ -2074,6 +2111,12 @@ textarea {
   justify-content: center;
   font-size: 20px;
   flex-shrink: 0;
+}
+
+.sgs-contact-card > div,
+.sgs-footer-contact li {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .sgs-contact-card h3 {
@@ -2442,7 +2485,7 @@ textarea {
 .sgs-float-rail {
   position: fixed;
   right: 0;
-  top: 50%;
+  top: 72%;
   transform: translateY(-50%);
   z-index: 850;
   display: flex;
@@ -2494,22 +2537,22 @@ textarea {
 .sgs-mobile-fab {
   display: none;
   position: fixed;
-  right: var(--space-4);
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
   z-index: 880;
-  flex-direction: column;
-  gap: var(--space-3);
+  flex-direction: row;
+  gap: var(--space-2);
 }
 
 .sgs-fab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 10px 18px;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 15px;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   box-shadow: var(--shadow-lg);
 }
@@ -2652,7 +2695,8 @@ textarea {
   transition: opacity 0.48s var(--ease-smooth), transform 0.48s var(--ease-smooth);
 }
 
-.sgs-stagger.is-visible > * {
+.sgs-stagger.is-visible > *,
+.sgs-stagger > *.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2708,7 +2752,9 @@ textarea {
   .sgs-topbar { display: none; }
   .sgs-header-actions .sgs-btn { display: none; }
   .sgs-float-rail { display: none; }
+  .sgs-hero-decor { display: none; }
   .sgs-mobile-fab { display: flex; }
+  .sgs-footer { padding-bottom: 72px; }
   .sgs-section { padding-block: var(--space-8); }
   .sgs-programs-grid,
   .sgs-activity-grid,

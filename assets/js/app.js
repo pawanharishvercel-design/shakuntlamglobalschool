@@ -383,11 +383,15 @@
 
   /* 7. Scroll Reveals & Count-Up Counters (IntersectionObserver) */
   function initAnimations() {
-    var revealEls = document.querySelectorAll('.sgs-reveal, .sgs-stagger');
+    var revealEls = document.querySelectorAll('.sgs-reveal');
+    var staggerContainers = document.querySelectorAll('.sgs-stagger');
+    var staggerItems = document.querySelectorAll('.sgs-stagger > *');
     var counterEls = document.querySelectorAll('[data-sgs-count]');
 
     if (prefersReduced || !('IntersectionObserver' in window)) {
       revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      staggerContainers.forEach(function (el) { el.classList.add('is-visible'); });
+      staggerItems.forEach(function (el) { el.classList.add('is-visible'); });
       counterEls.forEach(function (el) {
         el.textContent = (el.getAttribute('data-sgs-prefix') || '') + el.getAttribute('data-sgs-count') + (el.getAttribute('data-sgs-suffix') || '');
       });
@@ -398,12 +402,33 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          if (entry.target.parentElement && entry.target.parentElement.classList.contains('sgs-stagger')) {
+            entry.target.parentElement.classList.add('is-visible');
+          }
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 60px 0px' });
 
     revealEls.forEach(function (el) { revealObs.observe(el); });
+    staggerItems.forEach(function (el) { revealObs.observe(el); });
+
+    function revealInView() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(function (el) {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= vh + 60) {
+          el.classList.add('is-visible');
+        }
+      });
+      staggerItems.forEach(function (el) {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= vh + 60) {
+          el.classList.add('is-visible');
+          if (el.parentElement) el.parentElement.classList.add('is-visible');
+        }
+      });
+    }
+    revealInView();
+    window.addEventListener('scroll', revealInView, { passive: true });
 
     if (counterEls.length) {
       var countObs = new IntersectionObserver(function (entries, obs) {
