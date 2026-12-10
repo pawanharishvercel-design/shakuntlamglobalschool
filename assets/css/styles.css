@@ -2753,3 +2753,58 @@ textarea {
 .sgs-text-center { text-align: center; }
 .sgs-inline-link { color: var(--brand-blue-dark); font-weight: 700; margin-top: 6px; display: inline-block; }
 .sgs-inline-link:hover { text-decoration: underline; }
+
+/* Phase 3: Smooth Page Entrance, Icon Wiggle & Animated Wave Dividers */
+main {
+  animation: sgsPageEnter 0.38s var(--ease-smooth) both;
+}
+
+@keyframes sgsPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sgsIconWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.08); }
+  75% { transform: rotate(10deg) scale(1.08); }
+}
+
+.sgs-quickfact-card:hover .sgs-quickfact-icon i,
+.sgs-contact-card:hover .sgs-contact-icon i,
+.sgs-value-item:hover .sgs-fact-icon i,
+.sgs-btn:hover i {
+  animation: sgsIconWiggle 0.45s var(--ease-bounce);
+}
+
+@keyframes sgsWaveFloat {
+  0%, 100% { transform: translateX(0) scaleX(1.03); }
+  50% { transform: translateX(-1.2%) scaleX(1.03); }
+}
+
+.sgs-wave-divider svg {
+  transform: scaleX(1.03);
+  animation: sgsWaveFloat 9s ease-in-out infinite;
+}
+
+.sgs-float-motif--cloud {
+  top: 6%;
+  right: 10%;
+  color: var(--brand-blue);
+  opacity: 0.2;
+  animation-delay: -4s;
+}
+
+.sgs-float-motif--globe {
+  bottom: 18%;
+  left: 6%;
+  color: var(--brand-green-text);
+  opacity: 0.18;
+  animation-delay: -5.5s;
+}
