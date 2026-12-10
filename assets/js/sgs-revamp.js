@@ -1,7 +1,7 @@
 /**
  * Shakuntlam Global School — Lightweight Revamp Scripts
  * Handles: Sticky header, mobile drawer, campus slider, FAQ accordion,
- *          video/image modals, and FormSubmit AJAX enquiry handling.
+ *          video/image/article modals, and FormSubmit AJAX form handling.
  */
 (function () {
   'use strict';
@@ -166,7 +166,7 @@
     });
   }
 
-  /* 5. Video Tour Modal & Image Lightbox */
+  /* 5. Video Tour, Image Lightbox & Blog Article Modals */
   function initModals() {
     var videoModal = document.querySelector('[data-sgs-video-modal]');
     var videoFrame = videoModal ? videoModal.querySelector('iframe') : null;
@@ -241,63 +241,130 @@
         }
       });
     }
+
+    var articleModal = document.querySelector('[data-sgs-article-modal]');
+    var articleTitle = articleModal ? articleModal.querySelector('[data-sgs-article-title]') : null;
+    var articleMeta = articleModal ? articleModal.querySelector('[data-sgs-article-meta]') : null;
+    var articleContent = articleModal ? articleModal.querySelector('[data-sgs-article-content]') : null;
+    var articleTriggers = document.querySelectorAll('[data-sgs-article-id]');
+
+    if (articleModal && articleTriggers.length > 0) {
+      articleTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-sgs-article-id');
+          var tpl = id ? document.getElementById(id) : null;
+          if (!tpl) return;
+          if (articleTitle) articleTitle.textContent = btn.getAttribute('data-sgs-article-title') || '';
+          if (articleMeta) articleMeta.textContent = btn.getAttribute('data-sgs-article-meta') || '';
+          if (articleContent) articleContent.innerHTML = tpl.innerHTML;
+          articleModal.classList.add('is-open');
+          articleModal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeArticleModal() {
+        articleModal.classList.remove('is-open');
+        articleModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      articleModal.addEventListener('click', function (e) {
+        if (e.target === articleModal || e.target.closest('[data-sgs-modal-close]')) {
+          closeArticleModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && articleModal.classList.contains('is-open')) {
+          closeArticleModal();
+        }
+      });
+    }
   }
 
-  /* 6. Footer & Quick Enquiry Form (AJAX via FormSubmit) */
-  function initEnquiryForms() {
-    var forms = document.querySelectorAll('[data-sgs-enquiry-form]');
-    if (forms.length === 0) return;
+  /* 6. Inline FormSubmit AJAX Handler (Footer, Admission & Contact Forms) */
+  function submitFormAjax(form, statusEl, submitBtn, successMsg) {
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      if (statusEl) {
+        statusEl.textContent = 'Please complete all required fields.';
+        statusEl.className = statusEl.dataset.baseClass + ' is-visible is-error';
+      }
+      return;
+    }
 
-    forms.forEach(function (form) {
+    var originalLabel = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (statusEl) {
+      statusEl.textContent = 'Sending your message...';
+      statusEl.className = statusEl.dataset.baseClass + ' is-visible';
+    }
+
+    var formData = new FormData(form);
+    if (!formData.has('_captcha')) {
+      formData.append('_captcha', 'false');
+    }
+
+    fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Request failed');
+        return res.json();
+      })
+      .then(function () {
+        if (statusEl) {
+          statusEl.textContent = successMsg;
+          statusEl.className = statusEl.dataset.baseClass + ' is-visible is-success';
+        }
+        form.reset();
+      })
+      .catch(function () {
+        if (statusEl) {
+          statusEl.textContent = 'Unable to send right now. Please call +91 96800 64166 or message us on WhatsApp.';
+          statusEl.className = statusEl.dataset.baseClass + ' is-visible is-error';
+        }
+      })
+      .finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalLabel;
+        }
+      });
+  }
+
+  function initEnquiryForms() {
+    var footerForms = document.querySelectorAll('[data-sgs-enquiry-form]');
+    footerForms.forEach(function (form) {
+      var statusEl = form.querySelector('[data-sgs-form-status]');
+      if (statusEl) statusEl.dataset.baseClass = 'sgs-form-status';
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var submitBtn = form.querySelector('button[type="submit"]');
-        var statusEl = form.querySelector('[data-sgs-form-status]');
-        var emailInput = form.querySelector('input[type="email"]');
-        if (!submitBtn || !statusEl) return;
+        submitFormAjax(
+          form,
+          statusEl,
+          submitBtn,
+          'Thank you! Our admissions team will reach out shortly.'
+        );
+      });
+    });
 
-        if (emailInput && !emailInput.value.trim()) {
-          statusEl.textContent = 'Please enter a valid email address.';
-          statusEl.className = 'sgs-form-status is-error';
-          return;
-        }
-
-        var originalLabel = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-        statusEl.textContent = 'Submitting your enquiry...';
-        statusEl.className = 'sgs-form-status';
-
-        var formData = new FormData(form);
-        if (!formData.has('_subject')) {
-          formData.append('_subject', 'New AY 2026-27 Footer Enquiry - Shakuntlam Global School');
-        }
-        if (!formData.has('_captcha')) {
-          formData.append('_captcha', 'false');
-        }
-
-        fetch(FORMSUBMIT_ENDPOINT, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: formData
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('Request failed');
-            return res.json();
-          })
-          .then(function () {
-            statusEl.textContent = 'Thank you! Our admissions team will reach out shortly.';
-            statusEl.className = 'sgs-form-status is-success';
-            form.reset();
-          })
-          .catch(function () {
-            statusEl.textContent = 'Unable to send right now. Please call +91 96800 64166 or use the Admission Form.';
-            statusEl.className = 'sgs-form-status is-error';
-          })
-          .finally(function () {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalLabel;
-          });
+    var pageForms = document.querySelectorAll('[data-sgs-ajax-form]');
+    pageForms.forEach(function (form) {
+      var statusEl = form.querySelector('[data-sgs-form-banner]');
+      if (statusEl) statusEl.dataset.baseClass = 'sgs-alert-banner';
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var customSuccess = form.getAttribute('data-sgs-success-msg') || 'Submission successful! Thank you for contacting Shakuntlam Global School. We will reach out shortly.';
+        submitFormAjax(form, statusEl, submitBtn, customSuccess);
       });
     });
   }
