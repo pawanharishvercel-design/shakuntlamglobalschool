@@ -19,15 +19,29 @@
 
     <link rel="shortcut icon" type="image/x-icon" href="assets/images/fav.png">
 
-    <!-- Typography: Fredoka (Display) + Nunito (Body) -->
+    <!-- Fonts: Fredoka (Headings) + Nunito (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 
-    <!-- Icons & Design System -->
+    <!-- Critical Above-the-Fold CSS -->
+    <style>
+        :root{--brand-blue-dark:#0F7BB8;--brand-green:#A4C256;--navy:#0B3A6B;--canvas:#FFFBF2;--white:#FFFFFF;--sky-tint:#E8F6FD;--ink:#33475B;--font-display:'Fredoka',sans-serif;--font-body:'Nunito',sans-serif}
+        *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:hidden}
+        h1,h2,h3{font-family:var(--font-display);color:var(--navy);margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
+        .sgs-container{width:100%;max-width:1180px;margin-inline:auto;padding-inline:24px}
+        .sgs-header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.95);border-bottom:1.5px solid #DCE7F2}
+        .sgs-header-inner{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:16px}
+        .sgs-hero{position:relative;padding-block:48px 64px;background:linear-gradient(160deg,var(--sky-tint) 0%,var(--canvas) 55%,#FFF7DB 100%);overflow:hidden}
+        .sgs-hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center;gap:48px}
+        .sgs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 24px;border-radius:9999px;font-family:var(--font-display);font-weight:600}
+        .sgs-btn--admission{background:var(--brand-green);color:var(--navy)}
+        @media(max-width:860px){.sgs-hero-grid{grid-template-columns:1fr}.sgs-hero-visual{order:-1}}
+    </style>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/theme.css">
-    <link rel="stylesheet" href="assets/css/styles.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -37,7 +51,7 @@
         "url": "https://shakuntlamglobalschool.com/",
         "logo": "https://shakuntlamglobalschool.com/assets/images/logo/shakuntlamlogo.png",
         "image": "https://shakuntlamglobalschool.com/assets/images/banner/homehero1.png",
-        "description": "Shakuntlam Global School is a foundation school from Play Group to Class 8th in Jagatpura, Jaipur.",
+        "description": "Shakuntlam Global School is a foundation school from Play Group to Class 6 in Jagatpura, Jaipur.",
         "telephone": ["+91-96800-64166", "+91-87642-42705"],
         "email": "info@shakuntlamglobalschool.com",
         "address": {
@@ -61,28 +75,11 @@
     }
     </script>
 </head>
+
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Top Utility Bar -->
-    <div class="sgs-topbar">
-        <div class="sgs-container sgs-topbar-inner">
-            <ul class="sgs-topbar-list">
-                <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</span></li>
-                <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Mon – Sat: 8:00 AM – 2:30 PM</span></li>
-                <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919680064166">+91 96800 64166</a></li>
-                <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
-            </ul>
-            <div class="sgs-topbar-socials">
-                <a href="https://wa.me/919680064166" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://www.facebook.com/Shakuntlamglobalschool" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/shakuntlam_global_school/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.youtube.com/@ShakuntlamGlobalSchool" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sticky Header -->
+    <!-- Sticky Compact Header -->
     <header class="sgs-header" data-sgs-header>
         <div class="sgs-container sgs-header-inner">
             <a href="index.html" class="sgs-logo" aria-label="Shakuntlam Global School Home">
@@ -108,10 +105,9 @@
                             <li><a href="rainbow-junior-kg.html"><span>Rainbow (Junior KG)</span><span class="sgs-age-tag">4+ yrs</span></a></li>
                             <li><a href="shining-star-senior-kg.html"><span>Shining Star (Senior KG)</span><span class="sgs-age-tag">5+ yrs</span></a></li>
                             <li><a href="class-1st-2nd-3rd.html"><span>Class 1st–6th</span><span class="sgs-age-tag">6+ yrs</span></a></li>
-                            <li><a href="course.html"><span>All Programs</span></a></li>
                         </ul>
                     </li>
-                    <li class="sgs-nav-item"><a class="sgs-nav-link" href="gallery.php">Gallery</a></li>
+                    <li class="sgs-nav-item"><a class="sgs-nav-link" href="gallery.html">Gallery</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="faq.html">FAQ</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="blogs.html">Blogs</a></li>
                     <li class="sgs-nav-item"><a class="sgs-nav-link" href="contact.html">Contact</a></li>
@@ -119,7 +115,7 @@
             </nav>
 
             <div class="sgs-header-actions">
-                <a href="admission.html" class="sgs-btn sgs-btn--admission sgs-btn--sm">Admissions</a>
+                <a href="admission.html" class="sgs-btn sgs-btn--admission sgs-btn--sm" data-sgs-confetti>Admissions Enquiry</a>
                 <button type="button" class="sgs-menu-toggle" data-sgs-drawer-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="sgs-mobile-drawer">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
@@ -127,126 +123,82 @@
         </div>
     </header>
 
-    <!-- Mobile Hamburger Drawer -->
+    <!-- Mobile Drawer -->
     <div class="sgs-drawer-backdrop" data-sgs-drawer-backdrop></div>
     <aside id="sgs-mobile-drawer" class="sgs-drawer" data-sgs-drawer aria-hidden="true" aria-label="Mobile Navigation">
         <div class="sgs-drawer-head">
             <img src="assets/images/logo/shakuntlamlogo.png" alt="Shakuntlam Global School" width="968" height="193">
-            <button type="button" class="sgs-drawer-close" data-sgs-drawer-close aria-label="Close navigation menu">
+            <button type="button" class="sgs-drawer-close" data-sgs-drawer-close aria-label="Close menu">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
         </div>
         <ul class="sgs-drawer-nav">
             <li><a class="sgs-drawer-link" href="index.html">Home</a></li>
             <li>
-                <button type="button" class="sgs-drawer-trigger" data-sgs-drawer-acc aria-expanded="false" aria-controls="drawer-about">
-                    <span>About</span>
-                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                </button>
-                <ul id="drawer-about" class="sgs-drawer-sub">
+                <button type="button" class="sgs-drawer-trigger" data-sgs-drawer-acc aria-expanded="false" aria-controls="m-about">About <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                <ul id="m-about" class="sgs-drawer-sub">
                     <li><a href="about.html">The School</a></li>
                     <li><a href="team.html">Our Management</a></li>
                 </ul>
             </li>
             <li>
-                <button type="button" class="sgs-drawer-trigger" data-sgs-drawer-acc aria-expanded="true" aria-controls="drawer-programs">
-                    <span>Programs</span>
-                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                </button>
-                <ul id="drawer-programs" class="sgs-drawer-sub is-open">
+                <button type="button" class="sgs-drawer-trigger" data-sgs-drawer-acc aria-expanded="true" aria-controls="m-prog">Programs <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                <ul id="m-prog" class="sgs-drawer-sub is-open">
                     <li><a href="little-nest.html">Little Nest (Day Care)</a></li>
                     <li><a href="sunshine-play-group.html">Sunshine (Play Group)</a></li>
                     <li><a href="blossom-nursery.html">Blossom (Nursery)</a></li>
                     <li><a href="rainbow-junior-kg.html">Rainbow (Junior KG)</a></li>
                     <li><a href="shining-star-senior-kg.html">Shining Star (Senior KG)</a></li>
                     <li><a href="class-1st-2nd-3rd.html">Class 1st to 6th</a></li>
-                    <li><a href="course.html">All Programs</a></li>
                 </ul>
             </li>
-            <li><a class="sgs-drawer-link" href="admission.html">Admissions</a></li>
-            <li><a class="sgs-drawer-link" href="gallery.php">Gallery</a></li>
+            <li><a class="sgs-drawer-link" href="admission.html">Admissions Enquiry</a></li>
+            <li><a class="sgs-drawer-link" href="gallery.html">Gallery</a></li>
             <li><a class="sgs-drawer-link" href="faq.html">FAQ</a></li>
             <li><a class="sgs-drawer-link" href="blogs.html">Blogs</a></li>
-            <li><a class="sgs-drawer-link" href="contact.html">Contact Us</a></li>
+            <li><a class="sgs-drawer-link" href="contact.html">Contact</a></li>
         </ul>
-        <div class="sgs-drawer-cta">
-            <a href="admission.html" class="sgs-btn sgs-btn--admission">Admissions Enquiry</a>
-            <a href="tel:+919680064166" class="sgs-btn sgs-btn--primary"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 96800 64166</a>
-        </div>
     </aside>
 
     <main id="main-content">
-        <!-- 1. Hero Section -->
+        <!-- 1. HERO (Clouds, Sun, Rising Balloons, Twinkling Stars, Alphabet Letters, Waving Mascot) -->
         <section class="sgs-hero">
-            <div class="sgs-hero-decor" aria-hidden="true">
-                <!-- Water drop motif from logo -->
-                <svg class="sgs-float-motif sgs-float-motif--drop" width="56" height="72" viewBox="0 0 56 72" fill="none">
-                    <path d="M28 4C28 4 6 31 6 47C6 59.15 15.85 69 28 69C40.15 69 50 59.15 50 47C50 31 28 4 28 4Z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.16"/>
-                </svg>
-                <!-- Flying bird motif from logo -->
-                <svg class="sgs-float-motif sgs-float-motif--bird" width="68" height="44" viewBox="0 0 68 44" fill="none">
-                    <path d="M4 28C16 14 26 16 34 24C42 16 52 14 64 28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
-                <!-- Sunny star -->
-                <svg class="sgs-float-motif sgs-float-motif--star" width="44" height="44" viewBox="0 0 44 44" fill="none">
-                    <path d="M22 3L27 16L41 17L30 26L33 40L22 32L11 40L14 26L3 17L17 16L22 3Z" fill="currentColor"/>
-                </svg>
-                <!-- Open book motif from logo -->
-                <svg class="sgs-float-motif sgs-float-motif--book" width="76" height="52" viewBox="0 0 76 52" fill="none">
-                    <path d="M6 12C18 8 30 10 38 18C46 10 58 8 70 12V44C58 40 46 42 38 48C30 42 18 40 6 44V12Z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.12"/>
-                    <path d="M38 18V48" stroke="currentColor" stroke-width="3"/>
-                </svg>
-                <!-- Soft cloud motif -->
-                <svg class="sgs-float-motif sgs-float-motif--cloud" width="88" height="48" viewBox="0 0 88 48" fill="none">
-                    <path d="M22 40H68C75.7 40 82 33.7 82 26C82 18.8 76.5 12.9 69.5 12.1C66.8 5.2 60.1 0.5 52.2 0.5C43.1 0.5 35.5 6.9 33.6 15.4C31.9 14.5 29.9 14 27.8 14C20.2 14 14 20.2 14 27.8C14 34.5 17.6 40 22 40Z" fill="currentColor"/>
-                </svg>
-                <!-- Globe motif from logo -->
-                <svg class="sgs-float-motif sgs-float-motif--globe" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                    <circle cx="30" cy="30" r="24" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.1"/>
-                    <ellipse cx="30" cy="30" rx="11" ry="24" stroke="currentColor" stroke-width="2.5"/>
-                    <path d="M8 30H52M12 19H48M12 41H48" stroke="currentColor" stroke-width="2.5"/>
-                </svg>
+            <div class="sgs-anim-layer" aria-hidden="true">
+                <svg class="sgs-anim-item sgs-cloud sgs-cloud--1" viewBox="0 0 96 52" fill="none"><path d="M22 44H74C82.8 44 90 36.8 90 28C90 20 84.1 13.4 76.4 12.2C73.2 4.9 65.9 0 57.5 0C47.5 0 39.2 7 37.1 16.4C35.2 15.5 33.1 15 30.8 15C22.6 15 16 21.6 16 29.8C16 37.1 19.6 44 22 44Z" fill="currentColor"/></svg>
+                <svg class="sgs-anim-item sgs-cloud sgs-cloud--2" viewBox="0 0 96 52" fill="none"><path d="M22 44H74C82.8 44 90 36.8 90 28C90 20 84.1 13.4 76.4 12.2C73.2 4.9 65.9 0 57.5 0C47.5 0 39.2 7 37.1 16.4C35.2 15.5 33.1 15 30.8 15C22.6 15 16 21.6 16 29.8C16 37.1 19.6 44 22 44Z" fill="currentColor"/></svg>
+                <svg class="sgs-anim-item sgs-sun" viewBox="0 0 88 88" fill="none"><g class="sgs-sun-rays" stroke="var(--sunshine)" stroke-width="4" stroke-linecap="round"><path d="M44 6V15M44 73V82M6 44H15M73 44H82M17 17L24 24M64 64L71 71M71 17L64 24M24 64L17 71"/></g><circle cx="44" cy="44" r="22" fill="var(--sunshine)"/><circle cx="37" cy="41" r="2.2" fill="var(--navy)"/><circle cx="51" cy="41" r="2.2" fill="var(--navy)"/><path d="M37 49C40 53 48 53 51 49" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/></svg>
+                <svg class="sgs-anim-item sgs-star sgs-star--1" viewBox="0 0 36 36" fill="none"><path d="M18 2L22.2 12.6L33.6 13.6L25 21L27.6 32.2L18 26.2L8.4 32.2L11 21L2.4 13.6L13.8 12.6L18 2Z" fill="currentColor"/></svg>
+                <svg class="sgs-anim-item sgs-star sgs-star--2" viewBox="0 0 36 36" fill="none"><path d="M18 2L22.2 12.6L33.6 13.6L25 21L27.6 32.2L18 26.2L8.4 32.2L11 21L2.4 13.6L13.8 12.6L18 2Z" fill="currentColor"/></svg>
+                <svg class="sgs-anim-item sgs-star sgs-star--3" viewBox="0 0 36 36" fill="none"><path d="M18 2L22.2 12.6L33.6 13.6L25 21L27.6 32.2L18 26.2L8.4 32.2L11 21L2.4 13.6L13.8 12.6L18 2Z" fill="currentColor"/></svg>
+                <svg class="sgs-anim-item sgs-balloon sgs-balloon--1" viewBox="0 0 56 88" fill="none"><path d="M28 54C24 64 32 74 27 86" stroke="var(--navy)" stroke-width="2"/><ellipse cx="28" cy="28" rx="20" ry="25" fill="var(--coral)"/></svg>
+                <svg class="sgs-anim-item sgs-balloon sgs-balloon--2" viewBox="0 0 56 88" fill="none"><path d="M28 54C24 64 32 74 27 86" stroke="var(--navy)" stroke-width="2"/><ellipse cx="28" cy="28" rx="20" ry="25" fill="var(--brand-blue)"/></svg>
+                <span class="sgs-anim-item sgs-alpha sgs-alpha--a">A</span>
+                <span class="sgs-anim-item sgs-alpha sgs-alpha--b">B</span>
             </div>
+
             <div class="sgs-container">
                 <div class="sgs-hero-grid">
                     <div>
-                        <span class="sgs-badge sgs-badge--green">
-                            <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-                            Smart Kids Smart Planet &bull; Jagatpura, Jaipur
-                        </span>
-                        <h1 class="sgs-hero-title">
-                            Where Every Child Feels <span class="sgs-highlight">Welcomed</span>
-                        </h1>
-                        <p class="sgs-hero-desc">
-                            Shakuntlam Global School provides a safe, hygienic, and stimulating learning environment where children are valued and encouraged to reach their full potential.
-                        </p>
+                        <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Play Group to Class 6 &bull; Jagatpura, Jaipur</span>
+                        <h1 class="sgs-hero-title">Where Every Child Feels <span>Welcomed</span></h1>
+                        <p class="sgs-hero-desc">Shakuntlam Global School provides a safe, hygienic, and stimulating learning environment where children are valued and encouraged to reach their full potential.</p>
                         <div class="sgs-hero-actions">
-                            <a href="admission.html" class="sgs-btn sgs-btn--admission">
-                                Admission Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <a href="contact.html" class="sgs-btn sgs-btn--primary">
-                                Visit Campus
-                            </a>
-                            <button type="button" class="sgs-btn sgs-btn--secondary" data-sgs-video-url="https://www.youtube-nocookie.com/embed/yZb72Kie48M?autoplay=1&amp;rel=0">
-                                <i class="fa-solid fa-play" aria-hidden="true"></i> Virtual Tour
-                            </button>
+                            <a href="#home-enquiry" class="sgs-btn sgs-btn--admission" data-sgs-confetti>Admission Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <button type="button" class="sgs-btn sgs-btn--primary" data-sgs-tour-open><i class="fa-solid fa-images" aria-hidden="true"></i> Virtual Tour</button>
+                            <a href="contact.html" class="sgs-btn sgs-btn--secondary">Visit Campus</a>
                         </div>
-                        <div class="sgs-hero-trust">
-                            <div class="sgs-trust-chip">
-                                <i class="fa-solid fa-user-group" aria-hidden="true"></i>
-                                <span>1:15 to 1:20 Child–Teacher Ratio</span>
-                            </div>
-                            <div class="sgs-trust-chip">
-                                <i class="fa-solid fa-shapes" aria-hidden="true"></i>
-                                <span>Montessori &amp; Play-Way Method</span>
-                            </div>
-                            <div class="sgs-trust-chip">
-                                <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
-                                <span>Safe &amp; Hygienic Classrooms</span>
-                            </div>
-                            <div class="sgs-trust-chip">
-                                <i class="fa-solid fa-bus" aria-hidden="true"></i>
-                                <span>School Transport Across Jagatpura</span>
+                        <div class="sgs-hero-mascot-wrap">
+                            <svg class="sgs-hero-mascot" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                <circle cx="18" cy="18" r="7" fill="var(--orange)"/><circle cx="46" cy="18" r="7" fill="var(--orange)"/>
+                                <circle cx="32" cy="34" r="20" fill="var(--orange)"/>
+                                <ellipse cx="32" cy="40" rx="10" ry="7" fill="var(--canvas)"/>
+                                <circle cx="25" cy="30" r="2.8" fill="var(--navy)"/><circle cx="39" cy="30" r="2.8" fill="var(--navy)"/>
+                                <ellipse cx="32" cy="37" rx="3.5" ry="2.5" fill="var(--navy)"/>
+                                <path class="sgs-mascot-arm" d="M46 38C53 30 60 32 56 42" stroke="var(--orange)" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                            <div>
+                                <strong>Admissions Open AY 2026–27</strong>
+                                <span>Ages 1.8 to 12 &bull; Day Care to Class 6</span>
                             </div>
                         </div>
                     </div>
@@ -254,512 +206,380 @@
                     <div class="sgs-hero-visual">
                         <div class="sgs-hero-frame">
                             <picture>
-                                <source srcset="assets/images/banner/homehero1-600w.webp 600w, assets/images/banner/homehero1.webp 1011w" sizes="(max-width: 900px) 92vw, 490px" type="image/webp">
-                                <picture><source srcset="assets/images/banner/homehero1-600w.webp 600w, assets/images/banner/homehero1.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/banner/homehero1.png" alt="Shakuntlam Global School smiling students in Jagatpura, Jaipur" width="1011" height="1200" fetchpriority="high"></picture>
+                                <source srcset="assets/images/banner/homehero1-600w.webp 600w, assets/images/banner/homehero1.webp 1011w" sizes="(max-width: 860px) 92vw, 470px" type="image/webp">
+                                <img src="assets/images/banner/homehero1.png" alt="Shakuntlam Global School smiling students" width="1011" height="1200" fetchpriority="high">
                             </picture>
                         </div>
-                        <div class="sgs-hero-badge-card">
-                            <span class="sgs-hero-badge-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
-                            <div>
-                                <strong>Admissions Open AY 2026–27</strong>
-                                <span>Day Care &amp; Play Group to Class 6th</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="sgs-wave-divider sgs-wave-divider--white"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+        <div class="sgs-wave sgs-wave--white" aria-hidden="true"><svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path fill="currentColor" d="M0,20 C240,46 480,0 720,22 C960,42 1200,0 1440,22 L1440,42 L0,42 Z"/></svg></div>
 
-        <!-- 2. Why Choose Us -->
+        <!-- 2. WHY CHOOSE US (4 Icons + Counters) -->
         <section class="sgs-section sgs-section--white">
             <div class="sgs-container">
-                <div class="sgs-why-grid">
-                    <div class="sgs-campus-slider sgs-reveal" data-sgs-slider aria-label="Shakuntlam Global School Campus Infrastructure">
-                        <div class="sgs-campus-slide is-active" data-sgs-slide>
-                            <picture><source srcset="assets/images/about/welcomeslider1-600w.webp 600w, assets/images/about/welcomeslider1.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/about/welcomeslider1.jpg" alt="Shakuntlam Global School Infrastructure 1" width="1080" height="1920" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-campus-slide" data-sgs-slide>
-                            <picture><source srcset="assets/images/about/welcomeslider2-600w.webp 600w, assets/images/about/welcomeslider2.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/about/welcomeslider2.jpg" alt="Shakuntlam Global School Infrastructure 2" width="1080" height="1920" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-campus-slide" data-sgs-slide>
-                            <picture><source srcset="assets/images/about/welcomeslider3-600w.webp 600w, assets/images/about/welcomeslider3.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/about/welcomeslider3.jpg" alt="Shakuntlam Global School Infrastructure 3" width="1080" height="1920" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-campus-slide" data-sgs-slide>
-                            <picture><source srcset="assets/images/about/welcomeslider4-600w.webp 600w, assets/images/about/welcomeslider4.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/about/welcomeslider4.jpg" alt="Shakuntlam Global School Infrastructure 4" width="1080" height="1920" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-campus-slide" data-sgs-slide>
-                            <picture><source srcset="assets/images/about/welcomeslider5-600w.webp 600w, assets/images/about/welcomeslider5.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/about/welcomeslider5.jpg" alt="Shakuntlam Global School Infrastructure 5" width="1080" height="1920" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-slider-controls">
-                            <div class="sgs-slider-dots" role="tablist" aria-label="Campus photo slides">
-                                <button type="button" class="sgs-slider-dot is-active" data-sgs-dot aria-label="Slide 1" aria-selected="true"></button>
-                                <button type="button" class="sgs-slider-dot" data-sgs-dot aria-label="Slide 2" aria-selected="false"></button>
-                                <button type="button" class="sgs-slider-dot" data-sgs-dot aria-label="Slide 3" aria-selected="false"></button>
-                                <button type="button" class="sgs-slider-dot" data-sgs-dot aria-label="Slide 4" aria-selected="false"></button>
-                                <button type="button" class="sgs-slider-dot" data-sgs-dot aria-label="Slide 5" aria-selected="false"></button>
-                            </div>
-                            <div class="sgs-slider-arrows">
-                                <button type="button" class="sgs-slider-btn" data-sgs-prev aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-                                <button type="button" class="sgs-slider-btn" data-sgs-next aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-                            </div>
-                        </div>
+                <div class="sgs-head sgs-head--center sgs-pop">
+                    <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-heart" aria-hidden="true"></i> Welcome to Shakuntlam</span>
+                    <h2 class="sgs-title">Best Pre School in Jagatpura, Jaipur</h2>
+                    <div class="sgs-rainbow-bar" aria-hidden="true"></div>
+                    <p class="sgs-desc">From Play Group right through to Class 6, we guide your child’s journey from toddlerhood to pre-teen years (ages 1.8 to 12).</p>
+                </div>
+
+                <div class="sgs-pillars">
+                    <div class="sgs-card sgs-pillar--blue sgs-pop">
+                        <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+                        <h3>Learning &amp; Fun</h3>
+                        <p>Musical experiences, storytelling, AV Classroom, and a healthy mix of indoor &amp; outdoor play.</p>
                     </div>
-
-                    <div class="sgs-reveal">
-                        <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-heart" aria-hidden="true"></i> Welcome to Shakuntlam</span>
-                        <h2 class="sgs-section-title">Best Pre School in <span class="sgs-highlight">Jagatpura, Jaipur</span></h2>
-                        <div class="sgs-title-wave" aria-hidden="true">
-    <svg width="84" height="16" viewBox="0 0 84 16" fill="none">
-        <path d="M2 10C12 2 22 2 32 10C42 18 52 2 62 10C72 18 78 6 82 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-</div>
-                        <p class="sgs-section-desc">
-                            From Play Group right through to Class 6, we guide your child’s journey from toddlerhood to pre-teen years (ages 1.8 to 12). We are committed to holistic development, placing a strong emphasis on cognitive growth, linguistic mastery, and personal confidence.
-                        </p>
-
-                        <div class="sgs-pillars-grid sgs-stagger">
-                            <div class="sgs-pillar-card">
-                                <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
-                                <h3>Learning &amp; Fun</h3>
-                                <p>Our Pre School Curriculum is full of fun activity, musical experiences, storytelling, AV Classroom, and indoor &amp; outdoor play.</p>
-                            </div>
-                            <div class="sgs-pillar-card sgs-pillar-card--green">
-                                <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
-                                <h3>Recognizing Early Abilities</h3>
-                                <p>Individualized instruction and monthly Show &amp; Tell competitions nurture each child’s confidence and creativity.</p>
-                            </div>
-                            <div class="sgs-pillar-card sgs-pillar-card--yellow">
-                                <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
-                                <h3>Children Safety</h3>
-                                <p>Safe and friendly settings where children feel respected, valued, and encouraged to reach their full potential.</p>
-                            </div>
-                            <div class="sgs-pillar-card sgs-pillar-card--pink">
-                                <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-person-running"></i></span>
-                                <h3>Be a Fit Kid</h3>
-                                <p>Yoga, Zumba, aerobics, meditation, outdoor sports, and daily exercise are part of our Kids Fitness program.</p>
-                            </div>
-                        </div>
-
-                        <div class="sgs-counters-row">
-                            <div class="sgs-counter-box">
-                                <span class="sgs-counter-num" data-sgs-count="6">6</span>
-                                <span class="sgs-counter-label">Age Programs</span>
-                            </div>
-                            <div class="sgs-counter-box">
-                                <span class="sgs-counter-num" data-sgs-count="15" data-sgs-prefix="1:">1:15</span>
-                                <span class="sgs-counter-label">Teacher Ratio</span>
-                            </div>
-                            <div class="sgs-counter-box">
-                                <span class="sgs-counter-num" data-sgs-count="6" data-sgs-suffix=" Days">6 Days</span>
-                                <span class="sgs-counter-label">Mon–Sat Campus</span>
-                            </div>
-                        </div>
-
-                        <a href="about.html" class="sgs-btn sgs-btn--primary">Learn More About Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="sgs-card sgs-pillar--sun sgs-pop">
+                        <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+                        <h3>Early Abilities</h3>
+                        <p>Individualized instruction and monthly Show &amp; Tell competitions nurture confidence and creativity.</p>
                     </div>
+                    <div class="sgs-card sgs-pillar--mint sgs-pop">
+                        <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                        <h3>Children Safety</h3>
+                        <p>Safe, hygienic, and friendly settings where children feel respected, valued, and encouraged.</p>
+                    </div>
+                    <div class="sgs-card sgs-pillar--coral sgs-pop">
+                        <span class="sgs-pillar-icon" aria-hidden="true"><i class="fa-solid fa-person-running"></i></span>
+                        <h3>Be a Fit Kid</h3>
+                        <p>Yoga, Zumba, aerobics, meditation, and outdoor sports are part of our daily Kids Fitness program.</p>
+                    </div>
+                </div>
+
+                <div class="sgs-counters sgs-pop">
+                    <div class="sgs-counter"><span class="sgs-counter-num" data-sgs-count="6">6</span><span class="sgs-counter-lbl">Programs</span></div>
+                    <div class="sgs-counter"><span class="sgs-counter-num" data-sgs-count="15" data-prefix="1:">1:15</span><span class="sgs-counter-lbl">Ratio</span></div>
+                    <div class="sgs-counter"><span class="sgs-counter-num" data-sgs-count="6" data-suffix=" Days">6 Days</span><span class="sgs-counter-lbl">Mon–Sat</span></div>
                 </div>
             </div>
         </section>
 
-        <div class="sgs-wave-divider sgs-wave-divider--sky"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+        <div class="sgs-wave sgs-wave--sky" aria-hidden="true"><svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path fill="currentColor" d="M0,20 C240,46 480,0 720,22 C960,42 1200,0 1440,22 L1440,42 L0,42 Z"/></svg></div>
 
-        <!-- 3. Programs by Age Group -->
+        <!-- 3. PROGRAMS (Mobile Swipe Carousel + Mini Age Quiz) -->
         <section class="sgs-section sgs-section--sky" id="programs">
             <div class="sgs-container">
-                <div class="sgs-section-head sgs-section-head--center sgs-reveal">
+                <div class="sgs-head sgs-head--center sgs-pop">
                     <span class="sgs-badge"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Programs</span>
-                    <h2 class="sgs-section-title">Programs For <span class="sgs-highlight">Every Age</span></h2>
-                    <div class="sgs-title-wave" aria-hidden="true">
-    <svg width="84" height="16" viewBox="0 0 84 16" fill="none">
-        <path d="M2 10C12 2 22 2 32 10C42 18 52 2 62 10C72 18 78 6 82 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-</div>
-                    <p class="sgs-section-desc">Our specialized curriculum is designed to support growth from toddlers to primary school students.</p>
+                    <h2 class="sgs-title">Programs For Every Age</h2>
+                    <div class="sgs-rainbow-bar" aria-hidden="true"></div>
+                    <p class="sgs-desc">Swipe or select an age program tailored from toddlers to primary school students.</p>
                 </div>
 
-                <div class="sgs-programs-grid sgs-stagger">
-                    <article class="sgs-card sgs-program-card sgs-program-card--pink">
+                <div class="sgs-programs-track">
+                    <article class="sgs-card sgs-program-card sgs-program-card--coral sgs-pop">
                         <div class="sgs-program-top">
-                            <span class="sgs-program-icon" aria-hidden="true"><i class="fa-solid fa-house"></i></span>
-                            <span class="sgs-program-age">Age 1.8 – 8 Yrs</span>
+                            <span class="sgs-program-mascot" aria-hidden="true"><i class="fa-solid fa-house"></i></span>
+                            <span class="sgs-program-age">1.8 – 8 Yrs</span>
                         </div>
-                        <p class="sgs-program-level">Day Care (8:00 AM – 6:00 PM)</p>
-                        <h3 class="sgs-program-title">Little Nest</h3>
-                        <p class="sgs-program-desc">Encourages children to explore their environment, interact with peers, and relax safely after school hours.</p>
-                        <ul class="sgs-program-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Safe &amp; hygienic crèche facility</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Hobby &amp; emotional growth</span></li>
-                        </ul>
+                        <h3>Little Nest</h3>
+                        <p class="sgs-program-sub">Day Care &amp; Crèche (8 AM – 6 PM)</p>
+                        <p>Encourages little ones to explore their environment, interact with peers, and relax safely after school.</p>
                         <a href="little-nest.html" class="sgs-program-link">Explore Little Nest <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <article class="sgs-card sgs-program-card sgs-program-card--yellow">
+                    <article class="sgs-card sgs-program-card sgs-program-card--sun sgs-pop">
                         <div class="sgs-program-top">
-                            <span class="sgs-program-icon" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+                            <span class="sgs-program-mascot" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
                             <span class="sgs-program-age">Age 1.8+</span>
                         </div>
-                        <p class="sgs-program-level">Play Group</p>
-                        <h3 class="sgs-program-title">Sunshine</h3>
-                        <p class="sgs-program-desc">Focuses on development of friendship, self-esteem and curiosity in toddlers.</p>
-                        <ul class="sgs-program-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Music, stories &amp; sensory time</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Fine &amp; gross motor skills</span></li>
-                        </ul>
-                        <a href="sunshine-play-group.html" class="sgs-program-link">Explore Play Group <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <h3>Sunshine</h3>
+                        <p class="sgs-program-sub">Play Group</p>
+                        <p>Focuses on development of friendship, self-esteem and curiosity in toddlers.</p>
+                        <a href="sunshine-play-group.html" class="sgs-program-link">Explore Sunshine <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <article class="sgs-card sgs-program-card sgs-program-card--aqua">
+                    <article class="sgs-card sgs-program-card sgs-program-card--mint sgs-pop">
                         <div class="sgs-program-top">
-                            <span class="sgs-program-icon" aria-hidden="true"><i class="fa-solid fa-spa"></i></span>
+                            <span class="sgs-program-mascot" aria-hidden="true"><i class="fa-solid fa-spa"></i></span>
                             <span class="sgs-program-age">Age 3+</span>
                         </div>
-                        <p class="sgs-program-level">Nursery</p>
-                        <h3 class="sgs-program-title">Blossom</h3>
-                        <p class="sgs-program-desc">Introduces children to a world of learning, sharing and exploring together.</p>
-                        <ul class="sgs-program-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Art room &amp; mindful curriculum</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Math &amp; language readiness</span></li>
-                        </ul>
-                        <a href="blossom-nursery.html" class="sgs-program-link">Explore Nursery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <h3>Blossom</h3>
+                        <p class="sgs-program-sub">Nursery</p>
+                        <p>Introduces children to a world of learning, sharing and exploring together.</p>
+                        <a href="blossom-nursery.html" class="sgs-program-link">Explore Blossom <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <article class="sgs-card sgs-program-card sgs-program-card--orange">
+                    <article class="sgs-card sgs-program-card sgs-program-card--orange sgs-pop">
                         <div class="sgs-program-top">
-                            <span class="sgs-program-icon" aria-hidden="true"><i class="fa-solid fa-rainbow"></i></span>
+                            <span class="sgs-program-mascot" aria-hidden="true"><i class="fa-solid fa-rainbow"></i></span>
                             <span class="sgs-program-age">Age 4+</span>
                         </div>
-                        <p class="sgs-program-level">Junior KG (LKG)</p>
-                        <h3 class="sgs-program-title">Rainbow</h3>
-                        <p class="sgs-program-desc">Children become problem solvers and develop a love for lifelong learning.</p>
-                        <ul class="sgs-program-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Language, phonics &amp; science corners</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Stage exposure &amp; public speaking</span></li>
-                        </ul>
-                        <a href="rainbow-junior-kg.html" class="sgs-program-link">Explore Junior KG <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <h3>Rainbow</h3>
+                        <p class="sgs-program-sub">Junior KG (LKG)</p>
+                        <p>Children become problem solvers and develop a love for lifelong learning.</p>
+                        <a href="rainbow-junior-kg.html" class="sgs-program-link">Explore Rainbow <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <article class="sgs-card sgs-program-card sgs-program-card--purple">
+                    <article class="sgs-card sgs-program-card sgs-program-card--lavender sgs-pop">
                         <div class="sgs-program-top">
-                            <span class="sgs-program-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+                            <span class="sgs-program-mascot" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
                             <span class="sgs-program-age">Age 5+</span>
                         </div>
-                        <p class="sgs-program-level">Senior KG (UKG)</p>
-                        <h3 class="sgs-program-title">Shining Star</h3>
-                        <p class="sgs-program-desc">Enhances independence and school readiness through structured activities.</p>
-                        <ul class="sgs-program-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Reading fluency &amp; arithmetic</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Confidence for Grade 1</span></li>
-                        </ul>
-                        <a href="shining-star-senior-kg.html" class="sgs-program-link">Explore Senior KG <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <h3>Shining Star</h3>
+                        <p class="sgs-program-sub">Senior KG (UKG)</p>
+                        <p>Enhances independence and school readiness through structured activities.</p>
+                        <a href="shining-star-senior-kg.html" class="sgs-program-link">Explore Shining Star <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <article class="sgs-card sgs-program-card sgs-program-card--green">
+                    <article class="sgs-card sgs-program-card sgs-program-card--green sgs-pop">
                         <div class="sgs-program-top">
-                            <span class="sgs-program-icon" aria-hidden="true"><i class="fa-solid fa-book-open-reader"></i></span>
+                            <span class="sgs-program-mascot" aria-hidden="true"><i class="fa-solid fa-book-open-reader"></i></span>
                             <span class="sgs-program-age">Age 6+</span>
                         </div>
-                        <p class="sgs-program-level">Class 1st – 6th</p>
-                        <h3 class="sgs-program-title">Foundation</h3>
-                        <p class="sgs-program-desc">Building strong basics in math, English, computer science, and environmental studies.</p>
-                        <ul class="sgs-program-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Science projects &amp; olympiads</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Debates, yoga &amp; sports</span></li>
-                        </ul>
+                        <h3>Foundation</h3>
+                        <p class="sgs-program-sub">Class 1st to 6th</p>
+                        <p>Building strong basics in math, language, computer science, and environmental studies.</p>
                         <a href="class-1st-2nd-3rd.html" class="sgs-program-link">Explore Class 1st–6th <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
                 </div>
+
+                <!-- Mini Program Finder Quiz -->
+                <div class="sgs-quiz sgs-pop" data-sgs-quiz>
+                    <div class="sgs-quiz-head">
+                        <div>
+                            <h3>Which program fits my child?</h3>
+                            <p>Select your child’s age to jump straight to the matching program.</p>
+                        </div>
+                    </div>
+                    <div class="sgs-quiz-pills" role="group" aria-label="Select child age">
+                        <button type="button" class="sgs-quiz-pill is-active" data-quiz-age="1.8-2.5">1.8 – 2.5 Years</button>
+                        <button type="button" class="sgs-quiz-pill" data-quiz-age="3-4">3 – 4 Years</button>
+                        <button type="button" class="sgs-quiz-pill" data-quiz-age="4-5">4 – 5 Years</button>
+                        <button type="button" class="sgs-quiz-pill" data-quiz-age="5-6">5 – 6 Years</button>
+                        <button type="button" class="sgs-quiz-pill" data-quiz-age="6-12">6 – 12 Years</button>
+                        <button type="button" class="sgs-quiz-pill" data-quiz-age="daycare">After-School Day Care</button>
+                    </div>
+                    <div class="sgs-quiz-result" aria-live="polite">
+                        <div>
+                            <strong data-quiz-title>Sunshine (Play Group) — Age 1.8+ Years</strong>
+                            <p data-quiz-desc>Gentle transition from home with sensory play, music, rhymes, and early English.</p>
+                        </div>
+                        <a href="sunshine-play-group.html" class="sgs-btn sgs-btn--primary sgs-btn--sm" data-quiz-link>View Program <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <div class="sgs-wave-divider sgs-wave-divider--white"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+        <div class="sgs-wave sgs-wave--white" aria-hidden="true"><svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path fill="currentColor" d="M0,20 C240,46 480,0 720,22 C960,42 1200,0 1440,22 L1440,42 L0,42 Z"/></svg></div>
 
-        <!-- 4. Facilities / Activities -->
+        <!-- 4. TRUST STRIP (Authentic Management Voices) -->
         <section class="sgs-section sgs-section--white">
             <div class="sgs-container">
-                <div class="sgs-section-head sgs-section-head--center sgs-reveal">
-                    <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Experience</span>
-                    <h2 class="sgs-section-title">Fun &amp; <span class="sgs-highlight">Learning</span> at Shakuntlam</h2>
-                    <div class="sgs-title-wave" aria-hidden="true">
-    <svg width="84" height="16" viewBox="0 0 84 16" fill="none">
-        <path d="M2 10C12 2 22 2 32 10C42 18 52 2 62 10C72 18 78 6 82 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-</div>
-                    <p class="sgs-section-desc">Discover the exciting activities tailored for young minds at Shakuntlam Global School.</p>
+                <div class="sgs-section-row sgs-pop">
+                    <div class="sgs-head">
+                        <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-award" aria-hidden="true"></i> Our Leadership &amp; Trust</span>
+                        <h2 class="sgs-title">A Promise From Our Management</h2>
+                        <div class="sgs-rainbow-bar" aria-hidden="true"></div>
+                    </div>
+                    <a href="team.html" class="sgs-btn sgs-btn--secondary sgs-btn--sm">Our Management <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
-                <div class="sgs-activity-grid sgs-stagger">
-                    <article class="sgs-card sgs-activity-card">
-                        <div class="sgs-activity-media">
-                            <picture><source srcset="assets/images/stageshow-600w.webp 600w, assets/images/stageshow.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/stageshow.jpg" alt="Students performing in Stage Show at Shakuntlam Global School" width="1200" height="800" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-activity-body">
-                            <span class="sgs-tag">Creativity &amp; Confidence</span>
-                            <h3>Stage Show</h3>
-                            <p>Through engaging dance and drama activities develop creativity, teamwork, and stage confidence.</p>
+                <div class="sgs-trust-grid">
+                    <article class="sgs-card sgs-trust-quote sgs-pop">
+                        <p>“We value individualism, Creativity and innovation and strive to nurture them in our students. SGS believes in creating Happy and Empowered students.”</p>
+                        <div class="sgs-trust-person">
+                            <picture><source srcset="assets/images/instructor/01-600w.webp 600w, assets/images/instructor/01.webp 810w" sizes="52px" type="image/webp"><img src="assets/images/instructor/01.jpg" alt="Mrs. Shakuntla Gupta" width="810" height="820" loading="lazy" decoding="async"></picture>
+                            <div><strong>Mrs. Shakuntla Gupta</strong><br><span>Founder</span></div>
                         </div>
                     </article>
 
-                    <article class="sgs-card sgs-activity-card">
-                        <div class="sgs-activity-media">
-                            <picture><source srcset="assets/images/activitybasedlearning-600w.webp 600w, assets/images/activitybasedlearning.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/activitybasedlearning.jpg" alt="Activity Based Learning at Shakuntlam Global School" width="1200" height="800" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-activity-body">
-                            <span class="sgs-tag">Hands-On Discovery</span>
-                            <h3>Activity Based Learning</h3>
-                            <p>Our activity-based learning approach encourages hands-on experiences that help children understand concepts better while building confidence, creativity, and curiosity.</p>
+                    <article class="sgs-card sgs-trust-quote sgs-pop">
+                        <p>“Shakuntlam Global School provides a holistic and creative curriculum to motivate Pre School, foundation school Students with fun-filled, personalized learning.”</p>
+                        <div class="sgs-trust-person">
+                            <picture><source srcset="assets/images/instructor/02-600w.webp 600w, assets/images/instructor/02.webp 810w" sizes="52px" type="image/webp"><img src="assets/images/instructor/02.jpg" alt="Mr. Abhishek Gupta" width="810" height="820" loading="lazy" decoding="async"></picture>
+                            <div><strong>Mr. Abhishek Gupta</strong><br><span>Managing Director</span></div>
                         </div>
                     </article>
 
-                    <article class="sgs-card sgs-activity-card">
-                        <div class="sgs-activity-media">
-                            <picture><source srcset="assets/images/playjnction-600w.webp 600w, assets/images/playjnction.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/playjnction.jpg" alt="Play Junction at Shakuntlam Global School" width="1200" height="800" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-activity-body">
-                            <span class="sgs-tag">Strength &amp; Safety</span>
-                            <h3>Play Junction</h3>
-                            <p>Designed with safety and creativity in mind, the Play Junction helps children develop physical strength.</p>
+                    <article class="sgs-card sgs-trust-quote sgs-pop">
+                        <p>“Our program is meant to offer the kids an education which is creative, fun-filled and personalized, to fulfil their needs and satiate their curiosity.”</p>
+                        <div class="sgs-trust-person">
+                            <picture><source srcset="assets/images/instructor/03-600w.webp 600w, assets/images/instructor/03.webp 810w" sizes="52px" type="image/webp"><img src="assets/images/instructor/03.jpg" alt="Mrs. Nikita Khandelwal" width="810" height="820" loading="lazy" decoding="async"></picture>
+                            <div><strong>Mrs. Nikita Khandelwal</strong><br><span>Director</span></div>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <div class="sgs-wave-divider sgs-wave-divider--leaf"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+        <div class="sgs-wave sgs-wave--leaf" aria-hidden="true"><svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path fill="currentColor" d="M0,20 C240,46 480,0 720,22 C960,42 1200,0 1440,22 L1440,42 L0,42 Z"/></svg></div>
 
-        <!-- 5. Gallery Preview -->
+        <!-- 5. POLAROID GALLERY PREVIEW + LAZY INSTAGRAM -->
         <section class="sgs-section sgs-section--leaf">
             <div class="sgs-container">
-                <div class="sgs-section-row-head sgs-reveal">
-                    <div class="sgs-section-head">
-                        <span class="sgs-badge"><i class="fa-solid fa-images" aria-hidden="true"></i> Campus Gallery</span>
-                        <h2 class="sgs-section-title">Highlights &amp; <span class="sgs-highlight">Happenings</span></h2>
-                        <p class="sgs-section-desc">Explore school celebrations, classroom activities, and joyful moments from our Jagatpura campus.</p>
+                <div class="sgs-section-row sgs-pop">
+                    <div class="sgs-head">
+                        <span class="sgs-badge"><i class="fa-solid fa-camera" aria-hidden="true"></i> Campus Life</span>
+                        <h2 class="sgs-title">Joyful Moments at Shakuntlam</h2>
+                        <div class="sgs-rainbow-bar" aria-hidden="true"></div>
                     </div>
-                    <a href="gallery.php" class="sgs-btn sgs-btn--primary">View Full Gallery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="gallery.html" class="sgs-btn sgs-btn--primary sgs-btn--sm">Full Photo Gallery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
-                <div class="sgs-gallery-mosaic sgs-stagger">
-                    <button type="button" class="sgs-gallery-tile sgs-gallery-tile--wide" data-sgs-lightbox-src="gallery-images/05.JPG" data-sgs-lightbox-alt="Annual celebration at Shakuntlam Global School">
-                        <picture><source srcset="assets/images/gallery-webp/05-600w.webp 600w, assets/images/gallery-webp/05.webp 1200w" sizes="(max-width: 768px) 100vw, 45vw" type="image/webp"><img src="gallery-images/05.JPG" alt="Annual celebration at Shakuntlam Global School" width="1068" height="1600" loading="lazy" decoding="async"></picture>
-                        <span class="sgs-gallery-caption">Campus Celebrations &amp; Events</span>
+                <div class="sgs-polaroid-grid">
+                    <button type="button" class="sgs-polaroid sgs-pop" data-sgs-lightbox-src="assets/images/stageshow.jpg" data-sgs-lightbox-alt="Stage Show & Celebrations">
+                        <span class="sgs-polaroid-img"><picture><source srcset="assets/images/stageshow-600w.webp 600w, assets/images/stageshow.webp 1200w" sizes="(max-width:768px) 45vw, 24vw" type="image/webp"><img src="assets/images/stageshow.jpg" alt="Stage Show &amp; Celebrations" width="1200" height="800" loading="lazy" decoding="async"></picture></span>
+                        <span>Stage Show</span>
                     </button>
-                    <button type="button" class="sgs-gallery-tile" data-sgs-lightbox-src="gallery-images/01.JPG" data-sgs-lightbox-alt="Classroom learning moment at Shakuntlam">
-                        <picture><source srcset="assets/images/gallery-webp/01-600w.webp 600w, assets/images/gallery-webp/01.webp 1200w" sizes="(max-width: 768px) 100vw, 45vw" type="image/webp"><img src="gallery-images/01.JPG" alt="Classroom learning moment at Shakuntlam" width="900" height="1600" loading="lazy" decoding="async"></picture>
-                        <span class="sgs-gallery-caption">Classroom Activities</span>
+                    <button type="button" class="sgs-polaroid sgs-pop" data-sgs-lightbox-src="assets/images/activitybasedlearning.jpg" data-sgs-lightbox-alt="Activity Based Learning">
+                        <span class="sgs-polaroid-img"><picture><source srcset="assets/images/activitybasedlearning-600w.webp 600w, assets/images/activitybasedlearning.webp 1200w" sizes="(max-width:768px) 45vw, 24vw" type="image/webp"><img src="assets/images/activitybasedlearning.jpg" alt="Activity Based Learning" width="1200" height="800" loading="lazy" decoding="async"></picture></span>
+                        <span>Activity Learning</span>
                     </button>
-                    <button type="button" class="sgs-gallery-tile" data-sgs-lightbox-src="gallery-images/02.JPG" data-sgs-lightbox-alt="Students engaged in creative play">
-                        <picture><source srcset="assets/images/gallery-webp/02-600w.webp 600w, assets/images/gallery-webp/02.webp 1200w" sizes="(max-width: 768px) 100vw, 45vw" type="image/webp"><img src="gallery-images/02.JPG" alt="Students engaged in creative play" width="900" height="1600" loading="lazy" decoding="async"></picture>
-                        <span class="sgs-gallery-caption">Creative Play</span>
+                    <button type="button" class="sgs-polaroid sgs-pop" data-sgs-lightbox-src="assets/images/playjnction.jpg" data-sgs-lightbox-alt="Play Junction">
+                        <span class="sgs-polaroid-img"><picture><source srcset="assets/images/playjnction-600w.webp 600w, assets/images/playjnction.webp 1200w" sizes="(max-width:768px) 45vw, 24vw" type="image/webp"><img src="assets/images/playjnction.jpg" alt="Play Junction" width="1200" height="800" loading="lazy" decoding="async"></picture></span>
+                        <span>Play Junction</span>
                     </button>
-                    <button type="button" class="sgs-gallery-tile" data-sgs-lightbox-src="gallery-images/03.JPG" data-sgs-lightbox-alt="School cultural showcase">
-                        <picture><source srcset="assets/images/gallery-webp/03-600w.webp 600w, assets/images/gallery-webp/03.webp 1200w" sizes="(max-width: 768px) 100vw, 45vw" type="image/webp"><img src="gallery-images/03.JPG" alt="School cultural showcase" width="900" height="1600" loading="lazy" decoding="async"></picture>
-                        <span class="sgs-gallery-caption">Stage &amp; Cultural Events</span>
-                    </button>
-                    <button type="button" class="sgs-gallery-tile" data-sgs-lightbox-src="gallery-images/04.JPG" data-sgs-lightbox-alt="Interactive group learning">
-                        <picture><source srcset="assets/images/gallery-webp/04-600w.webp 600w, assets/images/gallery-webp/04.webp 1200w" sizes="(max-width: 768px) 100vw, 45vw" type="image/webp"><img src="gallery-images/04.JPG" alt="Interactive group learning" width="900" height="1600" loading="lazy" decoding="async"></picture>
-                        <span class="sgs-gallery-caption">Group Learning</span>
+                    <button type="button" class="sgs-polaroid sgs-pop" data-sgs-lightbox-src="gallery-images/05.JPG" data-sgs-lightbox-alt="School Events & Celebrations">
+                        <span class="sgs-polaroid-img"><picture><source srcset="assets/images/gallery-webp/05-600w.webp 600w, assets/images/gallery-webp/05.webp 1200w" sizes="(max-width:768px) 45vw, 24vw" type="image/webp"><img src="gallery-images/05.JPG" alt="School Events &amp; Celebrations" width="1068" height="1600" loading="lazy" decoding="async"></picture></span>
+                        <span>Celebrations</span>
                     </button>
                 </div>
 
-                <div class="sgs-reels-wrap">
-                    <div class="sgs-section-row-head">
+                <!-- Below-the-fold Lazy Instagram Highlights -->
+                <div class="sgs-ig-wrap">
+                    <div class="sgs-section-row">
                         <div>
-                            <h3 class="sgs-h3-md">Social Media Moments</h3>
-                            <p class="sgs-section-desc">Catch the latest fun moments from Shakuntlam Global School on Instagram!</p>
+                            <h3>Highlights &amp; Happenings on Instagram</h3>
+                            <p class="sgs-desc">Catch the latest fun moments from Shakuntlam Global School on Instagram!</p>
                         </div>
-                        <a href="https://www.instagram.com/shakuntlam_global_school/" target="_blank" rel="noopener" class="sgs-btn sgs-btn--secondary sgs-btn--sm">
-                            <i class="fa-brands fa-instagram" aria-hidden="true"></i> Follow @shakuntlam_global_school
-                        </a>
+                        <a href="https://www.instagram.com/shakuntlam_global_school/" target="_blank" rel="noopener" class="sgs-btn sgs-btn--secondary sgs-btn--sm"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @shakuntlam_global_school</a>
                     </div>
-                    <div class="sgs-reels-grid sgs-stagger">
-                        <div class="sgs-reel-card"><div class="sgs-reel-frame"><iframe src="https://www.instagram.com/reel/DUpKWYzj9yM/embed" title="Shakuntlam Global School Instagram Highlight 1" loading="lazy"></iframe></div></div>
-                        <div class="sgs-reel-card"><div class="sgs-reel-frame"><iframe src="https://www.instagram.com/reel/DUmeKamD1Tn/embed" title="Shakuntlam Global School Instagram Highlight 2" loading="lazy"></iframe></div></div>
-                        <div class="sgs-reel-card"><div class="sgs-reel-frame"><iframe src="https://www.instagram.com/reel/DUkZvFYE9KI/embed" title="Shakuntlam Global School Instagram Highlight 3" loading="lazy"></iframe></div></div>
+                    <div class="sgs-ig-grid">
+                        <div class="sgs-ig-card"><div class="sgs-ig-frame"><iframe data-src="https://www.instagram.com/reel/DUpKWYzj9yM/embed" title="Instagram Highlight 1" loading="lazy"></iframe></div></div>
+                        <div class="sgs-ig-card"><div class="sgs-ig-frame"><iframe data-src="https://www.instagram.com/reel/DUmeKamD1Tn/embed" title="Instagram Highlight 2" loading="lazy"></iframe></div></div>
+                        <div class="sgs-ig-card"><div class="sgs-ig-frame"><iframe data-src="https://www.instagram.com/reel/DUkZvFYE9KI/embed" title="Instagram Highlight 3" loading="lazy"></iframe></div></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="sgs-wave-divider sgs-wave-divider--white"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
+        <div class="sgs-wave sgs-wave--white" aria-hidden="true"><svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path fill="currentColor" d="M0,20 C240,46 480,0 720,22 C960,42 1200,0 1440,22 L1440,42 L0,42 Z"/></svg></div>
 
-        <!-- 6. Team Preview -->
+        <!-- 6. FAQ (4 Items) -->
         <section class="sgs-section sgs-section--white">
             <div class="sgs-container">
-                <div class="sgs-section-row-head sgs-reveal">
-                    <div class="sgs-section-head">
-                        <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-users" aria-hidden="true"></i> Our Management</span>
-                        <h2 class="sgs-section-title">Guided by <span class="sgs-highlight">Dedicated Leaders</span></h2>
-                        <p class="sgs-section-desc">Meet the founder and directors nurturing happy, confident, and empowered learners.</p>
-                    </div>
-                    <a href="team.html" class="sgs-btn sgs-btn--secondary">Meet Our Team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <div class="sgs-head sgs-head--center sgs-pop">
+                    <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Parent FAQ</span>
+                    <h2 class="sgs-title">Frequently Asked Questions</h2>
+                    <div class="sgs-rainbow-bar" aria-hidden="true"></div>
                 </div>
 
-                <div class="sgs-team-grid sgs-stagger">
-                    <article class="sgs-card sgs-team-card">
-                        <div class="sgs-team-media">
-                            <picture><source srcset="assets/images/instructor/01-600w.webp 600w, assets/images/instructor/01.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/instructor/01.jpg" alt="Mrs. Shakuntla Gupta - Founder" width="810" height="820" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-team-body">
-                            <span class="sgs-tag">Founder</span>
-                            <h3>Mrs. Shakuntla Gupta</h3>
-                            <p>SGS believes in creating happy and empowered students through individualism, creativity, and innovation.</p>
-                        </div>
-                    </article>
+                <div class="sgs-faq-list">
+                    <div class="sgs-acc-item is-open" data-sgs-acc-item>
+                        <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="true"><span>1. What are the Special Features of your School?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="sgs-acc-panel">Shakuntlam is a very special place for children where they come happily and learn a lot. It has a very colourful &amp; child friendly environment. The Thematic System provides learning by doing, step by step.</div>
+                    </div>
+                    <div class="sgs-acc-item" data-sgs-acc-item>
+                        <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="false"><span>2. What is your Admission System?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="sgs-acc-panel">Our admission process is simple and parent-friendly. Parents are requested to visit the school campus, fill out the enquiry form, and interact with our counselors. Admissions are generally on a first-come-first-serve basis, subject to seat availability.</div>
+                    </div>
+                    <div class="sgs-acc-item" data-sgs-acc-item>
+                        <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="false"><span>3. What is the ratio between the child &amp; the teacher?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="sgs-acc-panel">We maintain a healthy teacher-student ratio (typically 1:15 or 1:20) to ensure that every child receives personal attention, care, and guidance during their crucial early years.</div>
+                    </div>
+                    <div class="sgs-acc-item" data-sgs-acc-item>
+                        <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="false"><span>4. Do you provide School Transport?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="sgs-acc-panel">Yes, safe and comfortable transport facilities are available covering major routes in Jagatpura and nearby areas. Each vehicle is monitored to ensure child safety.</div>
+                    </div>
+                </div>
 
-                    <article class="sgs-card sgs-team-card">
-                        <div class="sgs-team-media">
-                            <picture><source srcset="assets/images/instructor/02-600w.webp 600w, assets/images/instructor/02.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/instructor/02.jpg" alt="Mr. Abhishek Gupta - Managing Director" width="810" height="820" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-team-body">
-                            <span class="sgs-tag">Managing Director</span>
-                            <h3>Mr. Abhishek Gupta</h3>
-                            <p>Providing a creative, fun-filled, and personalized curriculum for Pre School and Foundation School students.</p>
-                        </div>
-                    </article>
-
-                    <article class="sgs-card sgs-team-card">
-                        <div class="sgs-team-media">
-                            <picture><source srcset="assets/images/instructor/03-600w.webp 600w, assets/images/instructor/03.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" type="image/webp"><img src="assets/images/instructor/03.jpg" alt="Mrs. Nikita Khandelwal - Director" width="810" height="820" loading="lazy" decoding="async"></picture>
-                        </div>
-                        <div class="sgs-team-body">
-                            <span class="sgs-tag">Director</span>
-                            <h3>Mrs. Nikita Khandelwal</h3>
-                            <p>Offering an education that fulfils every child’s needs and satiates their natural curiosity.</p>
-                        </div>
-                    </article>
+                <div class="sgs-center sgs-mt-5">
+                    <a href="faq.html" class="sgs-btn sgs-btn--secondary">View All 12 FAQs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>
 
-        <div class="sgs-wave-divider sgs-wave-divider--sky"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
-
-        <!-- 7. Parent FAQ -->
-        <section class="sgs-section sgs-section--sky">
+        <!-- 7. ONE STRONG ENQUIRY CTA & INLINE FORM -->
+        <section class="sgs-section sgs-section--cream" id="home-enquiry">
             <div class="sgs-container">
-                <div class="sgs-faq-grid">
-                    <div class="sgs-parent-facts sgs-reveal">
-                        <span class="sgs-badge sgs-badge--green"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Parent Quick Guide</span>
-                        <h2 class="sgs-section-title sgs-h2-sm">Essential School Info</h2>
-                        <p class="sgs-section-desc">Key school facts for parents exploring admissions in Jagatpura, Jaipur.</p>
-                        <ul class="sgs-fact-list">
-                            <li>
-                                <span class="sgs-fact-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
-                                <div><strong>1:15 or 1:20 Ratio</strong><span>Personal attention, care, and guidance for every student.</span></div>
-                            </li>
-                            <li>
-                                <span class="sgs-fact-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
-                                <div><strong>English Medium</strong><span>Primary medium of instruction and daily communication.</span></div>
-                            </li>
-                            <li>
-                                <span class="sgs-fact-icon" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
-                                <div><strong>Monday – Saturday</strong><span>School office: 8:00 AM – 2:30 PM | Day Care: 8:00 AM – 6:00 PM.</span></div>
-                            </li>
-                            <li>
-                                <span class="sgs-fact-icon" aria-hidden="true"><i class="fa-solid fa-van-shuttle"></i></span>
-                                <div><strong>Monitored Transport</strong><span>Covers Jagatpura and nearby routes with child safety monitoring.</span></div>
-                            </li>
-                        </ul>
-                        <a href="admission.html" class="sgs-btn sgs-btn--admission sgs-btn--block">Admission Enquiry</a>
+                <div class="sgs-enquiry-box sgs-pop">
+                    <div>
+                        <span class="sgs-badge sgs-badge--green">AY 2026–27 Admissions Open</span>
+                        <h2>Enquire for Admission Today</h2>
+                        <p>Share your child’s details and our Jagatpura admissions counselor will call you with program timings, transport routes, and fee details.</p>
+                        <p><strong>Office Hours:</strong> Mon – Sat, 8:00 AM – 2:30 PM<br><strong>Address:</strong> C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</p>
                     </div>
 
-                    <div class="sgs-reveal">
-                        <span class="sgs-badge">Parent FAQ</span>
-                        <h2 class="sgs-section-title">Frequently Asked <span class="sgs-highlight">Questions</span></h2>
-                        <div class="sgs-title-wave" aria-hidden="true">
-    <svg width="84" height="16" viewBox="0 0 84 16" fill="none">
-        <path d="M2 10C12 2 22 2 32 10C42 18 52 2 62 10C72 18 78 6 82 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-</div>
-                        <div class="sgs-accordion">
-                            <div class="sgs-acc-item is-open" data-sgs-acc-item>
-                                <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="true">
-                                    <span>1. What are the Special Features of your School?</span>
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
-                                <div class="sgs-acc-panel">Shakuntlam is a very special place for children where they come happily and learn a lot. It has a very colourful &amp; child friendly environment. The Thematic System provides learning by doing, step by step.</div>
+                    <div class="sgs-enquiry-card">
+                        <form data-sgs-form data-success="Thank you! Your admission enquiry is received. Our team will call you shortly." novalidate>
+                            <input type="hidden" name="_subject" value="New Homepage Admission Enquiry!">
+                            <input type="hidden" name="_captcha" value="false">
+                            <div class="sgs-form-grid">
+                                <div class="sgs-field">
+                                    <label for="hq-name">Parent / Child Name</label>
+                                    <input id="hq-name" type="text" name="name" placeholder="Enter your name" required>
+                                    <span class="sgs-field-err" aria-live="polite"></span>
+                                </div>
+                                <div class="sgs-field">
+                                    <label for="hq-phone">Phone Number</label>
+                                    <input id="hq-phone" type="tel" name="phone" placeholder="+91 96800 64166" required>
+                                    <span class="sgs-field-err" aria-live="polite"></span>
+                                </div>
+                                <div class="sgs-field sgs-field--full">
+                                    <label for="hq-program">Child’s Age / Program</label>
+                                    <select id="hq-program" name="program" required>
+                                        <option value="" disabled selected>Select Age / Program</option>
+                                        <option value="Little Nest (Day Care, 1.8-8 yrs)">Little Nest (Day Care • 1.8–8 yrs)</option>
+                                        <option value="Sunshine (Play Group, 1.8+ yrs)">Sunshine (Play Group • 1.8+ yrs)</option>
+                                        <option value="Blossom (Nursery, 3+ yrs)">Blossom (Nursery • 3+ yrs)</option>
+                                        <option value="Rainbow (Junior KG, 4+ yrs)">Rainbow (Junior KG • 4+ yrs)</option>
+                                        <option value="Shining Star (Senior KG, 5+ yrs)">Shining Star (Senior KG • 5+ yrs)</option>
+                                        <option value="Class 1st to 6th (6+ yrs)">Foundation (Class 1st to 6th • 6+ yrs)</option>
+                                    </select>
+                                    <span class="sgs-field-err" aria-live="polite"></span>
+                                </div>
+                                <div class="sgs-field sgs-field--full">
+                                    <label for="hq-msg">Message (Optional)</label>
+                                    <textarea id="hq-msg" name="message" placeholder="Preferred call time or transport query"></textarea>
+                                    <span class="sgs-field-err" aria-live="polite"></span>
+                                </div>
+                                <div class="sgs-field sgs-field--full">
+                                    <button type="submit" class="sgs-btn sgs-btn--admission sgs-btn--block" data-sgs-confetti>Submit Admission Enquiry <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                                </div>
                             </div>
-                            <div class="sgs-acc-item" data-sgs-acc-item>
-                                <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="false">
-                                    <span>2. What is your Admission System?</span>
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
-                                <div class="sgs-acc-panel">Our admission process is simple and parent-friendly. Parents are requested to visit the school campus, fill out the enquiry form, and interact with our counselors. Admissions are generally on a first-come-first-serve basis, subject to seat availability.</div>
-                            </div>
-                            <div class="sgs-acc-item" data-sgs-acc-item>
-                                <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="false">
-                                    <span>3. What method do you follow to teach the Children?</span>
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
-                                <div class="sgs-acc-panel">We follow a blend of the Montessori and Play-way methods. Our Thematic System ensures learning by doing, where concepts are taught through activities, storytelling, music, and interactive play.</div>
-                            </div>
-                            <div class="sgs-acc-item" data-sgs-acc-item>
-                                <button type="button" class="sgs-acc-btn" data-sgs-acc-btn aria-expanded="false">
-                                    <span>4. Do you provide School Transport?</span>
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
-                                <div class="sgs-acc-panel">Yes, safe and comfortable transport facilities are available covering major routes in Jagatpura and nearby areas. Each vehicle is monitored to ensure child safety.</div>
-                            </div>
-                        </div>
-                        <div class="sgs-mt-5">
-                            <a href="faq.html" class="sgs-btn sgs-btn--secondary">View All 12 FAQs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. Final Admission CTA -->
-        <section class="sgs-section sgs-section--cream">
-            <div class="sgs-container">
-                <div class="sgs-cta-box sgs-reveal">
-                    <div class="sgs-cta-copy">
-                        <span class="sgs-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> AY 2026–27 Admissions Open</span>
-                        <h2>Give Your Child a Joyful, Confident Start</h2>
-                        <p>Visit C-122 Chandra Gupt Nagar, Jagatpura, Jaipur or submit an admission enquiry online.</p>
-                    </div>
-                    <div class="sgs-cta-actions">
-                        <a href="admission.html" class="sgs-btn sgs-btn--admission">Admission Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        <a href="contact.html" class="sgs-btn sgs-btn--outline-white">Visit Campus</a>
+                            <div class="sgs-alert" data-form-status role="status" aria-live="polite"></div>
+                        </form>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <div class="sgs-wave-divider sgs-wave-divider--navy"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,22 C240,48 480,0 720,22 C960,44 1200,0 1440,22 L1440,44 L0,44 Z"/></svg></div>
-    <!-- Consistent Navy Footer -->
+    <div class="sgs-wave sgs-wave--navy" aria-hidden="true"><svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path fill="currentColor" d="M0,20 C240,46 480,0 720,22 C960,42 1200,0 1440,22 L1440,42 L0,42 Z"/></svg></div>
+
+    <!-- Navy Footer (Play Group to Class 6) -->
     <footer class="sgs-footer">
         <div class="sgs-container">
-            <div class="sgs-footer-enquiry">
+            <div class="sgs-footer-top">
                 <div>
-                    <h2>Enroll your toddler TODAY for AY 2026–27</h2>
-                    <p>Leave your email and our Jagatpura admissions team will reach out with details.</p>
+                    <h2>Enroll your toddler TODAY for AY 2026-27</h2>
+                    <p>Enter your email for fee and admission updates.</p>
                 </div>
-                <form class="sgs-footer-form" data-sgs-enquiry-form novalidate>
-                    <input type="hidden" name="_subject" value="New AY 2026-27 Quick Enquiry">
+                <form class="sgs-footer-form" data-sgs-form data-success="Thank you! We will send admission details to your email." novalidate>
+                    <input type="hidden" name="_subject" value="New AY 2026-27 Email Enquiry">
                     <input type="hidden" name="_captcha" value="false">
                     <div class="sgs-footer-form-row">
                         <label for="footer-email" class="sr-only">Email Address</label>
                         <input id="footer-email" type="email" name="email" placeholder="Enter Your Email" required>
                         <button type="submit" class="sgs-btn sgs-btn--admission sgs-btn--sm">Enquiry Now</button>
                     </div>
-                    <div class="sgs-form-status" data-sgs-form-status aria-live="polite"></div>
+                    <div class="sgs-form-status" data-form-status aria-live="polite"></div>
                 </form>
             </div>
 
             <div class="sgs-footer-grid">
-                <div class="sgs-footer-brand">
-                    <a href="index.html" class="sgs-footer-logo-wrap" aria-label="Shakuntlam Global School">
-                        <img src="assets/images/logo/shakuntlamlogo.png" alt="Shakuntlam Global School" width="968" height="193" loading="lazy" decoding="async">
-                    </a>
-                    <p>Shakuntlam Global School is a foundation school from Play Group to Class 8th in Jaipur.</p>
-                    <ul class="sgs-footer-contact">
-                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener">C-122 Chandra Gupt Nagar, Jagatpura, Jaipur (View Map)</a></li>
-                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919680064166">+91 96800 64166</a></li>
-                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+918764242705">+91 87642 42705</a></li>
-                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
+                <div>
+                    <a href="index.html" class="sgs-footer-logo"><img src="assets/images/logo/shakuntlamlogo.png" alt="Shakuntlam Global School" width="968" height="193" loading="lazy" decoding="async"></a>
+                    <p>Shakuntlam Global School is a foundation school from Play Group to Class 6 in Jaipur.</p>
+                    <ul class="sgs-footer-list">
+                        <li><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener">C-122 Chandra Gupt Nagar, Jagatpura, Jaipur</a></li>
+                        <li><a href="tel:+919680064166">+91 96800 64166</a> &bull; <a href="tel:+918764242705">+91 87642 42705</a></li>
+                        <li><a href="mailto:info@shakuntlamglobalschool.com">info@shakuntlamglobalschool.com</a></li>
                     </ul>
                     <div class="sgs-footer-socials">
                         <a href="https://wa.me/919680064166" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -771,11 +591,11 @@
 
                 <div class="sgs-footer-col">
                     <h3>Quick Links</h3>
-                    <ul class="sgs-footer-links">
+                    <ul class="sgs-footer-list">
                         <li><a href="about.html">The School</a></li>
                         <li><a href="team.html">Management</a></li>
                         <li><a href="admission.html">Admissions</a></li>
-                        <li><a href="gallery.php">Gallery</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
                         <li><a href="faq.html">FAQ</a></li>
                         <li><a href="blogs.html">Blogs</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
@@ -784,90 +604,65 @@
 
                 <div class="sgs-footer-col">
                     <h3>Our Programs</h3>
-                    <ul class="sgs-footer-links">
+                    <ul class="sgs-footer-list">
                         <li><a href="little-nest.html">Little Nest (Day Care)</a></li>
-                        <li><a href="sunshine-play-group.html">Sunshine (Play Group)</a></li>
-                        <li><a href="blossom-nursery.html">Blossom (Nursery)</a></li>
-                        <li><a href="rainbow-junior-kg.html">Rainbow (Junior KG)</a></li>
-                        <li><a href="shining-star-senior-kg.html">Shining Star (Senior KG)</a></li>
-                        <li><a href="class-1st-2nd-3rd.html">Class 1st to 6th</a></li>
-                        <li><a href="course.html">All Programs</a></li>
+                        <li><a href="sunshine-play-group.html">Play Group</a></li>
+                        <li><a href="blossom-nursery.html">Nursery</a></li>
+                        <li><a href="rainbow-junior-kg.html">Junior KG</a></li>
+                        <li><a href="shining-star-senior-kg.html">Senior KG</a></li>
+                        <li><a href="class-1st-2nd-3rd.html">Class 1st to 6</a></li>
                     </ul>
                 </div>
 
                 <div class="sgs-footer-col">
                     <h3>School Hours</h3>
-                    <div class="sgs-hours-card">
-                        <strong>Monday – Saturday</strong>
-                        <p>8:00 AM to 2:30 PM</p>
-                        <div class="sgs-hours-note">
-                            <strong>Little Nest Day Care</strong>
-                            <span>8:00 AM to 6:00 PM</span>
-                        </div>
-                    </div>
+                    <p>Monday – Saturday<br><strong>8:00 AM to 2:30 PM</strong></p>
+                    <p class="sgs-mt-4">Little Nest Day Care<br><strong>8:00 AM to 6:00 PM</strong></p>
                 </div>
             </div>
 
             <div class="sgs-footer-bottom">
-                <p>Copyright &copy; 2026 Shakuntlam Global School. Smart Kids Smart Planet.</p>
-                <p><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Open Campus Location in Google Maps</a></p>
+                <p>Copyright &copy; 2026 Shakuntlam Global School.</p>
+                <p><a href="https://maps.google.com/?q=Shakuntlam+Global+School+Jaipur" target="_blank" rel="noopener">View on Google Maps</a></p>
             </div>
         </div>
     </footer>
 
-    <!-- Desktop Floating Quick Links -->
-    <div class="sgs-float-rail" aria-label="Quick Contact Actions">
-        <a href="tel:+919680064166" class="sgs-float-pill sgs-float-pill--call">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
-            <span>+91 96800 64166</span>
-        </a>
-        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-float-pill sgs-float-pill--wa">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            <span>WhatsApp</span>
-        </a>
-    </div>
+    <!-- Mobile Sticky Bottom Bar (Call, WhatsApp, Enquire) -->
+    <nav class="sgs-bottom-bar" aria-label="Quick Contact Bar">
+        <div class="sgs-bottom-bar-grid">
+            <a href="tel:+919680064166" class="sgs-bb-call"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
+            <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-bb-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            <a href="#home-enquiry" class="sgs-bb-enq"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enquire</a>
+        </div>
+    </nav>
 
-    <!-- Floating Call & WhatsApp Buttons on Mobile -->
-    <div class="sgs-mobile-fab" aria-label="Mobile Quick Contact">
-        <a href="tel:+919680064166" class="sgs-fab-btn sgs-fab-btn--call" aria-label="Call Shakuntlam Global School">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i><span>Call</span>
-        </a>
-        <a href="https://wa.me/919680064166" target="_blank" rel="noopener" class="sgs-fab-btn sgs-fab-btn--wa" aria-label="Chat on WhatsApp">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>
-        </a>
-    </div>
-
-    <!-- Video Tour Modal -->
-    <div class="sgs-modal" data-sgs-video-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Campus Video">
+    <!-- Virtual Campus Walkthrough Slider Modal -->
+    <div class="sgs-modal" data-sgs-tour-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Virtual Campus Tour">
         <div class="sgs-modal-dialog">
-            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close video">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-            <div class="sgs-modal-video">
-                <iframe src="" title="Shakuntlam Global School Virtual Tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close virtual tour"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--prev" data-tour-prev aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--next" data-tour-next aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <div class="sgs-modal-stage"><img src="assets/images/about/welcomeslider1.jpg" alt="Virtual Campus Tour" width="1080" height="1920"></div>
+            <div class="sgs-tour-bar">
+                <span data-tour-caption>1/6 — Bright, Child-Friendly Classrooms</span>
+                <button type="button" class="sgs-btn sgs-btn--admission sgs-btn--sm" data-tour-play>Pause</button>
             </div>
         </div>
     </div>
 
-    <!-- Image Lightbox (Keyboard Arrows + Esc + Touch Swipe) -->
+    <!-- Polaroid Lightbox Modal -->
     <div class="sgs-modal" data-sgs-img-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
         <div class="sgs-modal-dialog">
-            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close lightbox">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="sgs-modal-nav sgs-modal-nav--prev" data-sgs-lb-prev aria-label="Previous photo">
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="sgs-modal-nav sgs-modal-nav--next" data-sgs-lb-next aria-label="Next photo">
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-            </button>
-            <div class="sgs-modal-img-wrap">
-                <img src="assets/images/fav.png" alt="Campus Photo" width="1200" height="800">
-            </div>
+            <button type="button" class="sgs-modal-close" data-sgs-modal-close aria-label="Close lightbox"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--prev" data-lb-prev aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="sgs-modal-nav sgs-modal-nav--next" data-lb-next aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <div class="sgs-modal-stage"><img src="assets/images/stageshow.jpg" alt="Campus Photo" width="1200" height="800"></div>
+            <div class="sgs-tour-bar"><span data-lb-caption>Campus Photo</span></div>
         </div>
     </div>
 
-    <script src="assets/js/app.min.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </body>
 
 </html>
