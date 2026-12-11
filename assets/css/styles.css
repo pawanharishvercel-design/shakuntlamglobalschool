@@ -2863,3 +2863,384 @@ main {
   opacity: 0.18;
   animation-delay: -5.5s;
 }
+
+/* ==========================================================================
+   Phase 7: Kids-Themed Inline SVG + Pure CSS Animation Pack
+   GPU-composited transform & opacity only | Zero hardcoded hex values
+   ========================================================================== */
+
+.sgs-hero,
+.sgs-page-hero,
+.sgs-section,
+.sgs-footer {
+  position: relative;
+  overflow-x: clip;
+}
+
+.sgs-anim-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.sgs-anim-layer > svg,
+.sgs-anim-layer .sgs-anim-item {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Ensure foreground content stays crisp above decorative layers */
+.sgs-hero > .sgs-container,
+.sgs-page-hero > .sgs-container,
+.sgs-section > .sgs-container,
+.sgs-footer > .sgs-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 1. Hero Floating Clouds, Twinkling Stars, Paper Plane & Smiling Sun */
+.sgs-kid-cloud {
+  opacity: 0.32;
+  color: var(--white);
+  animation: sgsCloudDrift 16s ease-in-out infinite;
+}
+
+.sgs-kid-cloud--1 { top: 6%; left: 3%; width: 92px; animation-delay: 0s; }
+.sgs-kid-cloud--2 { top: 10%; right: 6%; width: 108px; animation-delay: -6s; animation-duration: 19s; }
+.sgs-kid-cloud--3 { top: 22%; left: 46%; width: 76px; opacity: 0.24; animation-delay: -10s; }
+
+.sgs-kid-star {
+  color: var(--kid-yellow);
+  opacity: 0.48;
+  animation: sgsTwinkle 3.6s ease-in-out infinite;
+}
+
+.sgs-kid-star--1 { top: 14%; left: 38%; width: 28px; animation-delay: 0s; }
+.sgs-kid-star--2 { top: 72%; left: 4%; width: 22px; color: var(--brand-blue); animation-delay: -1.4s; }
+.sgs-kid-star--3 { top: 24%; right: 3%; width: 26px; color: var(--kid-orange); animation-delay: -2.2s; }
+
+.sgs-kid-sun {
+  top: 4%;
+  right: 2%;
+  width: 84px;
+  opacity: 0.36;
+  animation: sgsSunSpin 28s linear infinite;
+}
+
+.sgs-kid-plane-wrap {
+  top: 12%;
+  left: -120px;
+  width: 110px;
+  opacity: 0.38;
+  animation: sgsPlaneFly 18s linear infinite;
+}
+
+/* 2. Butterflies, Balloons, Planets, Crescent Moon & Rocket */
+.sgs-kid-butterfly {
+  width: 54px;
+  opacity: 0.36;
+  animation: sgsButterflyBob 7.5s ease-in-out infinite;
+}
+
+.sgs-kid-butterfly--tl { top: 24px; left: 18px; }
+.sgs-kid-butterfly--br { bottom: 28px; right: 20px; animation-delay: -3.2s; }
+
+.sgs-butterfly-wings {
+  transform-origin: center;
+  animation: sgsWingFlap 0.65s ease-in-out infinite alternate;
+}
+
+.sgs-kid-balloon {
+  width: 50px;
+  opacity: 0.35;
+  animation: sgsBalloonBob 6.5s ease-in-out infinite;
+}
+
+.sgs-kid-balloon--1 { bottom: 18px; left: 22px; }
+.sgs-kid-balloon--2 { top: 20px; right: 24px; animation-delay: -2.6s; }
+
+.sgs-kid-planet {
+  width: 78px;
+  opacity: 0.28;
+  top: 24px;
+  right: 24px;
+  animation: sgsPlanetOrbit 20s ease-in-out infinite;
+}
+
+.sgs-kid-moon {
+  width: 58px;
+  opacity: 0.3;
+  top: 26px;
+  left: 24px;
+  animation: sgsCloudDrift 9s ease-in-out infinite;
+}
+
+.sgs-kid-rocket {
+  width: 54px;
+  opacity: 0.32;
+  bottom: 24px;
+  right: 28px;
+  animation: sgsRocketDrift 6s ease-in-out infinite;
+}
+
+.sgs-kid-rainbow {
+  width: 112px;
+  opacity: 0.3;
+  top: 16px;
+  right: 20px;
+  animation: sgsCloudDrift 12s ease-in-out infinite;
+}
+
+.sgs-kid-blocks {
+  width: 68px;
+  opacity: 0.3;
+  bottom: 20px;
+  left: 24px;
+  animation: sgsMascotBob 5.5s ease-in-out infinite;
+}
+
+.sgs-kid-flower {
+  width: 56px;
+  opacity: 0.34;
+  bottom: 20px;
+  left: 24px;
+  animation: sgsSunSpin 22s linear infinite;
+}
+
+.sgs-kid-crayon {
+  width: 58px;
+  opacity: 0.32;
+  bottom: 24px;
+  left: 24px;
+  animation: sgsMascotBob 5s ease-in-out infinite;
+}
+
+/* 3. Cute Animal Mascots (Corner & Peeking Slots) */
+.sgs-kid-mascot {
+  width: 82px;
+  opacity: 0.42;
+  animation: sgsMascotBob 5.5s ease-in-out infinite;
+}
+
+.sgs-kid-mascot--bl { bottom: 14px; left: 16px; }
+.sgs-kid-mascot--br { bottom: 14px; right: 16px; }
+.sgs-kid-mascot--tr { top: 18px; right: 18px; }
+
+.sgs-mascot-ear {
+  transform-origin: center;
+  animation: sgsEarWiggle 3.8s ease-in-out infinite;
+}
+
+.sgs-mascot-paw {
+  transform-origin: 70% 80%;
+  animation: sgsPawWave 2.8s ease-in-out infinite;
+}
+
+/* Peeking Bear above Final CTA Box */
+.sgs-cta-box {
+  position: relative;
+  overflow: visible;
+  margin-top: var(--space-5);
+}
+
+.sgs-cta-peeker {
+  position: absolute;
+  top: -46px;
+  right: 36px;
+  width: 78px;
+  height: 52px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+  animation: sgsMascotBob 4.5s ease-in-out infinite;
+}
+
+/* 4. Yellow School Bus Cruising Across Top of Navy Footer */
+.sgs-footer {
+  padding-top: calc(var(--space-9) + 32px);
+}
+
+.sgs-bus-track {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.sgs-bus-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 2px;
+  background: var(--white-border);
+  opacity: 0.45;
+}
+
+.sgs-school-bus {
+  position: absolute;
+  bottom: 4px;
+  left: -110px;
+  width: 96px;
+  height: 40px;
+  animation: sgsBusCruise 22s linear infinite;
+}
+
+/* 5. Admissions CTA Button Sparkle Twinkle */
+.sgs-btn--admission {
+  position: relative;
+  overflow: hidden;
+}
+
+.sgs-btn--admission::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0;
+  pointer-events: none;
+  animation: sgsBtnSparkle 3.2s ease-in-out infinite;
+}
+
+/* Pure GPU-Composited Keyframes (transform & opacity only) */
+@keyframes sgsCloudDrift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(18px) translateY(-6px); }
+}
+
+@keyframes sgsTwinkle {
+  0%, 100% { transform: scale(0.88) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.16) rotate(12deg); opacity: 0.62; }
+}
+
+@keyframes sgsSunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sgsPlaneFly {
+  0% { transform: translateX(0) translateY(16px) rotate(-6deg); opacity: 0; }
+  10% { opacity: 0.42; }
+  50% { transform: translateX(52vw) translateY(-14px) rotate(4deg); opacity: 0.42; }
+  90% { opacity: 0.42; }
+  100% { transform: translateX(115vw) translateY(8px) rotate(-4deg); opacity: 0; }
+}
+
+@keyframes sgsButterflyBob {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  25% { transform: translate(10px, -10px) rotate(4deg); }
+  50% { transform: translate(18px, 2px) rotate(-2deg); }
+  75% { transform: translate(8px, 8px) rotate(3deg); }
+}
+
+@keyframes sgsWingFlap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.45); }
+}
+
+@keyframes sgsBalloonBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+
+@keyframes sgsPlanetOrbit {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-8px); }
+}
+
+@keyframes sgsRocketDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(8px, -14px) rotate(6deg); }
+}
+
+@keyframes sgsMascotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes sgsEarWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-7deg); }
+  60% { transform: rotate(5deg); }
+}
+
+@keyframes sgsPawWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+@keyframes sgsBusCruise {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 220px)); }
+}
+
+@keyframes sgsBtnSparkle {
+  0%, 100% { transform: scale(0.4); opacity: 0; }
+  45% { transform: scale(1.25); opacity: 0.75; }
+  70% { transform: scale(0.6); opacity: 0; }
+}
+
+/* Responsive Hygiene: Keep <= 1180px & <= 768px uncluttered & zero-overlap */
+@media (max-width: 1180px) {
+  .sgs-kid-mascot,
+  .sgs-kid-butterfly,
+  .sgs-kid-balloon,
+  .sgs-kid-planet,
+  .sgs-kid-moon,
+  .sgs-kid-rocket,
+  .sgs-kid-blocks,
+  .sgs-kid-flower,
+  .sgs-kid-crayon {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide edge/corner clutter on phones so 360px content has 100% breathing room */
+  .sgs-anim-layer--section,
+  .sgs-kid-plane-wrap,
+  .sgs-kid-cloud--3,
+  .sgs-kid-star--2 {
+    display: none;
+  }
+
+  .sgs-kid-cloud--1 { width: 64px; top: 4px; left: 4px; opacity: 0.25; }
+  .sgs-kid-cloud--2 { width: 70px; top: 6px; right: 4px; opacity: 0.25; }
+  .sgs-kid-sun { width: 54px; top: 4px; right: 6px; opacity: 0.26; }
+  .sgs-kid-star--1,
+  .sgs-kid-star--3 { width: 18px; opacity: 0.3; }
+  .sgs-cta-peeker { width: 60px; height: 40px; top: -35px; right: 18px; }
+  .sgs-school-bus { width: 78px; height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgs-anim-layer *,
+  .sgs-cta-peeker,
+  .sgs-school-bus,
+  .sgs-btn--admission::after {
+    animation: none !important;
+  }
+  .sgs-kid-plane-wrap {
+    display: none;
+  }
+  .sgs-school-bus {
+    left: 24px;
+    transform: none !important;
+  }
+}
