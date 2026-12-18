@@ -1,67 +1,27 @@
-# Shakuntlam Global School (`shakuntlamglobalschool`)
+# Shakuntlam Global School ("Smart Kids Smart Planet")
 
-Static HTML/PHP website for **Shakuntlam Global School** (*Smart Kids Smart Planet*), a preschool, day care, and primary school located at C-122 Chandra Gupt Nagar, Jagatpura, Jaipur.
-
----
+Static HTML, CSS, and vanilla ES Module website for **Shakuntlam Global School** (Play Group to Class 6, Jagatpura, Jaipur), ready for GitHub Pages with zero build step.
 
 ## Folder Structure
+- `*.html` — Static pages (`index.html`, `about.html`, `admission.html`, `course.html`, 6 class pages, `gallery.html`, `team.html`, `team-details.html`, `faq.html`, `blogs.html`, `contact.html`, `error.html`)
+- `gallery.php` — Legacy URL redirect to static `gallery.html`
+- `assets/css/tokens.css` — Colors, typography (`Fredoka` + `Nunito`), spacing, radii, shadows, program color worlds
+- `assets/css/components.css` — Header, hero, age slider, timelines, cards, gallery polaroids, multi-step wizard, footer, mobile bottom bar
+- `assets/js/motion.js` — Progressive reveals, age finder, gallery filters/lightbox, Virtual Tour modal, wizard/forms, desktop-only Lenis + GSAP
+- `gallery-images/` & `assets/images/gallery-webp/` — Original photos and responsive WebP siblings
+- `sitemap.xml` & `robots.txt` — Search indexing configuration
 
-```text
-shakuntlamglobalschool.com/
-├── index.html                      # Homepage
-├── about.html                      # School vision, mission, teachers & ideology
-├── admission.html                  # Admission process & enquiry form (FormSubmit AJAX)
-├── contact.html                    # Contact details, form & Google Map embed
-├── course.html                     # All programs overview
-├── faq.html                        # Parent FAQ accordion
-├── blogs.html                      # Parenting & early education blog cards + reader modal
-├── team.html                       # Management team overview
-├── team-details.html               # Full leadership messages
-├── gallery.php                     # Dynamic PHP photo gallery reading /gallery-images
-├── error.html                      # Friendly 404 page
-├── little-nest.html                # Little Nest (Day Care, Age 1.8–8)
-├── sunshine-play-group.html        # Sunshine (Play Group, Age 1.8+)
-├── blossom-nursery.html            # Blossom (Nursery, Age 3+)
-├── rainbow-junior-kg.html          # Rainbow (Junior KG, Age 4+)
-├── shining-star-senior-kg.html     # Shining Star (Senior KG, Age 5+)
-├── class-1st-2nd-3rd.html          # Foundation (Class 1st to 6th, Age 6+)
-├── gallery-images/                 # Original gallery photos scanned by gallery.php
-├── assets/
-│   ├── css/
-│   │   ├── theme.css               # Design tokens (colors, fonts, spacing, radii, class accents)
-│   │   ├── styles.css              # Unminified component & layout stylesheet
-│   │   └── styles.min.css          # Minified stylesheet loaded by pages
-│   ├── js/
-│   │   ├── app.js                  # Unminified vanilla JS (nav, forms, lightbox, reveals)
-│   │   └── app.min.js              # Minified JS loaded by pages
-│   └── images/                     # Brand logo, campus photos, WebP & 600w srcset assets
-├── AUDIT.md                        # Phase 0 UI/UX & technical audit
-└── CHANGELOG.md                    # Summary of changes per page
-```
+## Preview Locally
+Run any static server from the project root:
 
----
-
-## Running Locally
-
-### With PHP (recommended — supports `gallery.php`)
-```bash
-php -S localhost:8000
-```
-Then open `http://localhost:8000` in your browser.
-
-### Static HTML Preview Only (without PHP)
-```bash
+```powershell
 python -m http.server 8000
 ```
-Note: `gallery.php` requires PHP to dynamically list `gallery-images/`.
+Then open `http://localhost:8000`.
 
----
-
-## Customizing Brand Colors & Fonts
-
-All colors, fonts, spacing, border radii, and per-class accents live in **`assets/css/theme.css`** inside `:root`.
-
-1. **Change colors:** Update `--brand-blue`, `--brand-blue-dark`, `--navy`, `--brand-green`, `--sky-tint`, `--leaf-tint`, or kid accent tokens (`--kid-yellow`, `--kid-orange`, `--kid-pink`, `--kid-purple`, `--kid-aqua`) in `assets/css/theme.css`.
-2. **Change per-class accents:** Edit `.page-sunshine`, `.page-little-nest`, `.page-blossom`, `.page-rainbow`, `.page-shining-star`, or `.page-foundation` at the bottom of `assets/css/theme.css`.
-3. **Change fonts:** Update the Google Fonts `<link>` in the HTML `<head>` and update `--font-display` and `--font-body` in `assets/css/theme.css`.
-4. **Update layout CSS/JS:** Edit `assets/css/styles.css` or `assets/js/app.js` and re-minify into `assets/css/styles.min.css` / `assets/js/app.min.js` (or temporarily point `<link>`/`<script>` to the unminified files while testing).
+## How to Edit Content
+1. **Colors & Fonts:** Edit CSS variables at the top of `assets/css/tokens.css`.
+2. **Sample Daily Schedule:** Search for `data-editable="sample-schedule"` on `index.html` and the 6 program pages, update the time slots/copy, and remove the `"Editable Placeholder"` badge when finalized.
+3. **Testimonials Draft:** On `index.html`, replace the placeholder block inside `<section ... data-draft="true">` with verified parent reviews and remove `data-draft="true"` to publish them live.
+4. **Enquiry Form Endpoint:** Edit `FORM_CONFIG` at the top of `assets/js/motion.js` (currently `https://formsubmit.co/ajax/info@shakuntlamglobalschool.com`; documented inline for Formspree or Web3Forms keys).
+5. **Add Gallery Photos:** Place original + WebP images in `gallery-images/` and `assets/images/gallery-webp/`, then copy a `<button class="sgs-polaroid">` block in `gallery.html`.
