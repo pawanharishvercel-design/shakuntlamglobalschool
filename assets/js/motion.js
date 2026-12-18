@@ -10,7 +10,8 @@
    1. Formspree: set endpoint = 'https://formspree.io/f/YOUR_FORM_ID'
    2. Web3Forms: set endpoint = 'https://api.web3forms.com/submit' and accessKey = 'YOUR_KEY'
    ============================================================================ */
-export const FORM_CONFIG = {
+(function () {
+const FORM_CONFIG = {
   endpoint: 'https://formsubmit.co/ajax/info@shakuntlamglobalschool.com',
   accessKey: '' // Optional Web3Forms access_key
 };
@@ -54,24 +55,27 @@ function setDrawer(open) {
   drawerBackdrop.classList.toggle('is-open', open);
   drawer.setAttribute('aria-hidden', String(!open));
   drawer.inert = !open;
+  if (open) drawer.removeAttribute('inert');
+  else drawer.setAttribute('inert', '');
   drawerOpenBtn?.setAttribute('aria-expanded', String(open));
   document.body.style.overflow = open ? 'hidden' : '';
   if (open) drawerCloseBtn?.focus();
   else if (drawer.contains(document.activeElement)) drawerOpenBtn?.focus();
 }
 
-drawerOpenBtn?.addEventListener('click', () => setDrawer(true));
-drawerCloseBtn?.addEventListener('click', () => setDrawer(false));
-drawerBackdrop?.addEventListener('click', () => setDrawer(false));
-drawer?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
-document.querySelectorAll('[data-sgs-drawer-acc]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const id = btn.getAttribute('aria-controls');
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-sgs-drawer-open]')) { setDrawer(true); return; }
+  if (e.target.closest('[data-sgs-drawer-close], [data-sgs-drawer-backdrop]')) { setDrawer(false); return; }
+  const accBtn = e.target.closest('[data-sgs-drawer-acc]');
+  if (accBtn) {
+    const id = accBtn.getAttribute('aria-controls');
     const sub = id ? document.getElementById(id) : null;
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!expanded));
+    const expanded = accBtn.getAttribute('aria-expanded') === 'true';
+    accBtn.setAttribute('aria-expanded', String(!expanded));
     sub?.classList.toggle('is-open', !expanded);
-  });
+    return;
+  }
+  if (drawer?.classList.contains('is-open') && e.target.closest('#sgs-mobile-drawer a[href]')) setDrawer(false);
 });
 
 /* 3. View Transitions Fallback Cloud Wipe */
@@ -91,7 +95,7 @@ if (pageWipe && !('startViewTransition' in document) && !prefersReduced) {
 }
 
 /* 4. Confetti Burst + Magnetic/Ripple Buttons */
-export function burstConfetti(x, y, count = 20) {
+function burstConfetti(x, y, count = 20) {
   if (prefersReduced) return;
   const colors = ['#15A1E0', '#A4C256', '#FFC83D', '#FF6F91', '#FF8A3D', '#8E7CF3'];
   for (let i = 0; i < count; i++) {
@@ -839,3 +843,4 @@ if (!isTouch && !prefersReduced) {
 }
 
 /* Native scrolling preserved (zero wheel-hijacking); wide-desktop rail synced above */
+})();

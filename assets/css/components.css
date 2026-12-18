@@ -222,8 +222,9 @@ p:last-child { margin-bottom: 0; }
 .sgs-menu-toggle {
   display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
   border-radius: var(--r-sm); border: 1px solid var(--sgs-border); background: var(--sgs-white);
-  color: var(--sgs-anchor); font-size: 1.12rem; cursor: pointer;
+  color: var(--sgs-anchor); font-size: 1.12rem; cursor: pointer; touch-action: manipulation; flex-shrink: 0;
 }
+.sgs-menu-toggle svg, .sgs-drawer-close svg { width: 20px; height: 20px; display: block; pointer-events: none; }
 @media (min-width: 1020px) { .sgs-nav { display: block; } .sgs-menu-toggle { display: none; } }
 @media (max-width: 520px) {
   .sgs-container { padding-inline: var(--s4); }
@@ -246,16 +247,18 @@ p:last-child { margin-bottom: 0; }
   overflow-y: auto; opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateX(100%); transition: transform 0.28s var(--ease-out), opacity 0.22s ease, visibility 0.28s ease;
 }
-.sgs-drawer.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+#sgs-mobile-drawer.sgs-drawer.is-open, .sgs-drawer.is-open { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateX(0) !important; }
 .sgs-drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--s4); margin-bottom: var(--s4); border-bottom: 1px solid var(--sgs-border); }
 .sgs-drawer-head img { height: 34px; width: auto; filter: none; }
-.sgs-drawer-close { width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--sgs-border); background: var(--sgs-white); color: var(--sgs-anchor); cursor: pointer; }
+.sgs-drawer-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--sgs-border); background: var(--sgs-white); color: var(--sgs-anchor); cursor: pointer; touch-action: manipulation; }
 .sgs-drawer-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .sgs-drawer-link, .sgs-drawer-trigger {
   width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px; border-radius: var(--r-sm); border: 0; background: var(--sgs-white);
-  font-family: var(--font-body); font-weight: 800; font-size: 0.96rem; color: var(--sgs-anchor); cursor: pointer;
+  font-family: var(--font-body); font-weight: 800; font-size: 0.96rem; color: var(--sgs-anchor); cursor: pointer; touch-action: manipulation;
 }
+.sgs-drawer-trigger i { transition: transform 0.2s var(--ease-out); }
+.sgs-drawer-trigger[aria-expanded="true"] i { transform: rotate(180deg); }
 .sgs-drawer-sub { display: none; list-style: none; padding: 4px 0 6px var(--s4); margin: 0; gap: 4px; }
 .sgs-drawer-sub.is-open { display: grid; }
 .sgs-drawer-sub a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: var(--r-sm); font-weight: 700; }
