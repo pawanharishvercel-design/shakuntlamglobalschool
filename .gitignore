@@ -1,0 +1,5 @@
+# Local agent skills / IDE / OS files (do not publish to GitHub Pages)
+.agents/
+Thumbs.db
+.DS_Store
+scratch/
