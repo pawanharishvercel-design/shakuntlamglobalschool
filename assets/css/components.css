@@ -159,7 +159,7 @@ p:last-child { margin-bottom: 0; }
 
 .sgs-loader {
   position: fixed; top: var(--s4); left: 50%; transform: translateX(-50%) translateY(-140%);
-  z-index: 1600; display: inline-flex; align-items: center; gap: var(--s3);
+  z-index: 940; display: inline-flex; align-items: center; gap: var(--s3);
   padding: 8px 18px 8px 10px; border-radius: var(--r-pill); background: var(--sgs-white);
   box-shadow: var(--shadow-float); font-family: var(--font-display); font-size: 0.92rem;
   color: var(--sgs-anchor); pointer-events: none; opacity: 0;
@@ -242,10 +242,11 @@ p:last-child { margin-bottom: 0; }
 .sgs-drawer-backdrop.is-open { opacity: 1; visibility: visible; }
 .sgs-drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 1210; width: min(88vw, 350px);
-  padding: var(--s5); background: var(--sgs-cream); box-shadow: var(--shadow-float);
-  overflow-y: auto; transform: translateX(100%); transition: transform 0.28s var(--ease-out);
+  padding: var(--s5) var(--s5) max(var(--s6), env(safe-area-inset-bottom)); background: var(--sgs-cream); box-shadow: var(--shadow-float);
+  overflow-y: auto; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(100%); transition: transform 0.28s var(--ease-out), opacity 0.22s ease, visibility 0.28s ease;
 }
-.sgs-drawer.is-open { transform: translateX(0); }
+.sgs-drawer.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
 .sgs-drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--s4); margin-bottom: var(--s4); border-bottom: 1px solid var(--sgs-border); }
 .sgs-drawer-head img { height: 34px; width: auto; filter: none; }
 .sgs-drawer-close { width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--sgs-border); background: var(--sgs-white); color: var(--sgs-anchor); cursor: pointer; }
@@ -424,6 +425,7 @@ p:last-child { margin-bottom: 0; }
   .sgs-hero-visual { order: -1; }
   .sgs-hero-frame { max-width: 320px; border-radius: 150px 150px 26px 26px; }
   .sgs-hero-frame img { aspect-ratio: 4 / 3; border-radius: 142px 142px 22px 22px; }
+  .sgs-hero-visual .kw-hero-rainbow { width: min(116%, 384px); top: -24px; }
   .sgs-star-btn--2 { display: none; }
   .sgs-star-btn--1 { top: 14px; left: 14px; }
   .sgs-sun-btn { width: 58px; height: 58px; top: 10px; right: 10px; }
@@ -899,7 +901,6 @@ html.js-ready .sgs-hero-sky[data-kw-defer-sky].is-ready { opacity: 1; }
   .kw-cloud--3, .kw-cloud--4, .kw-bird, .kw-plane, .kw-kid-jump { display: none !important; }
   .sgs-cloud--1 { animation-duration: 74s; }
   .sgs-cloud--2 { display: block; top: 13%; animation-duration: 96s; }
-  .kw-hero-rainbow { width: 106%; top: -14px; }
   .kw-bus-strip { height: 118px; }
   .kw-bus-scenery { animation-duration: 58s; bottom: 42px; height: 62px; }
   .kw-road-dashes { animation-duration: 5.2s; bottom: 15px; }

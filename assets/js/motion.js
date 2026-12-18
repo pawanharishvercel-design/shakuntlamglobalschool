@@ -49,6 +49,7 @@ const drawerCloseBtn = document.querySelector('[data-sgs-drawer-close]');
 
 function setDrawer(open) {
   if (!drawer || !drawerBackdrop) return;
+  if (open) loader?.classList.remove('is-visible');
   drawer.classList.toggle('is-open', open);
   drawerBackdrop.classList.toggle('is-open', open);
   drawer.setAttribute('aria-hidden', String(!open));
@@ -56,11 +57,13 @@ function setDrawer(open) {
   drawerOpenBtn?.setAttribute('aria-expanded', String(open));
   document.body.style.overflow = open ? 'hidden' : '';
   if (open) drawerCloseBtn?.focus();
+  else if (drawer.contains(document.activeElement)) drawerOpenBtn?.focus();
 }
 
 drawerOpenBtn?.addEventListener('click', () => setDrawer(true));
 drawerCloseBtn?.addEventListener('click', () => setDrawer(false));
 drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+drawer?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 document.querySelectorAll('[data-sgs-drawer-acc]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const id = btn.getAttribute('aria-controls');
