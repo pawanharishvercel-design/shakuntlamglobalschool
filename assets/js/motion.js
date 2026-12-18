@@ -743,10 +743,13 @@ if ('IntersectionObserver' in window && kwScenes.length) {
   document.querySelectorAll('[data-kw-scene]').forEach((s) => s.classList.add('is-playing', 'has-played'));
 }
 
-// Single rAF scroll controller for caterpillar progress + timeline traveler
+// Single rAF scroll controller for caterpillar progress, timeline traveler & desktop Tara gutter rail
 if (!prefersReduced) {
   const tlSection = document.querySelector('#timeline');
   const tlTraveler = document.querySelector('.kw-tl-traveler');
+  const tara = document.querySelector('[data-tara-floater]');
+  const rail = document.querySelector('[data-tara-rail]');
+  const chapterEl = document.querySelector('[data-tara-chapter]');
   let kwTick = false;
   const updateScrollScenes = () => {
     kwTick = false;
@@ -759,11 +762,37 @@ if (!prefersReduced) {
       const raw = (window.innerHeight * 0.78 - r.top) / Math.max(1, r.height + window.innerHeight * 0.35);
       tlTraveler.style.setProperty('--tl-p', Math.max(0, Math.min(1, raw)).toFixed(3));
     }
+    if (tara && rail && window.innerWidth >= 1360) {
+      const span = Math.max(0, rail.clientHeight - tara.offsetHeight - 16);
+      tara.style.transform = `translate3d(0, ${(p * span).toFixed(1)}px, 0)`;
+    }
   };
   window.addEventListener('scroll', () => {
     if (!kwTick) { kwTick = true; requestAnimationFrame(updateScrollScenes); }
   }, { passive: true });
   requestAnimationFrame(updateScrollScenes);
+
+  if (chapterEl && rail && 'IntersectionObserver' in window) {
+    const labels = {
+      hero: 'Morning',
+      trust: 'Safety',
+      programs: 'Programs',
+      timeline: 'Day Life',
+      gallery: 'Gallery',
+      leadership: 'Leaders',
+      faq: 'FAQ',
+      'home-enquiry': 'Apply'
+    };
+    const chIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && labels[e.target.id]) chapterEl.textContent = labels[e.target.id];
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    Object.keys(labels).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) chIo.observe(el);
+    });
+  }
 }
 
 // Lazy-load below-the-fold Instagram iframes cleanly on top of styled fallback cards
@@ -806,65 +835,4 @@ if (!isTouch && !prefersReduced) {
   }, { passive: true });
 }
 
-/* 13. Desktop-Only Lenis Smooth Scroll + GSAP/ScrollTrigger Tara Gutter Path
-   (Strict Guardrail: disabled on touch devices & reduced-motion) */
-async function initDesktopStoryMotion() {
-  if (isTouch || prefersReduced || window.innerWidth < 992) return;
-  try {
-    const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
-      import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm'),
-      import('https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm'),
-      import('https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger/+esm')
-    ]);
-    gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-
-    // Subtle Tara flight path inside dedicated wide-desktop left gutter
-    const tara = document.querySelector('[data-tara-floater]');
-    const chapterEl = document.querySelector('[data-tara-chapter]');
-    const rail = document.querySelector('[data-tara-rail]');
-    if (tara && rail && window.innerWidth >= 1360) {
-      const chapters = [
-        ['#hero', 'Morning'],
-        ['#trust', 'Safety'],
-        ['#programs', 'Programs'],
-        ['#timeline', 'Day Life'],
-        ['#gallery', 'Gallery'],
-        ['#leadership', 'Leaders'],
-        ['#faq', 'FAQ'],
-        ['#home-enquiry', 'Apply']
-      ];
-      gsap.to(tara, {
-        y: () => Math.max(0, rail.clientHeight - tara.offsetHeight - 16),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: document.body,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.4
-        }
-      });
-      if (chapterEl) {
-        chapters.forEach(([sel, label]) => {
-          const sec = document.querySelector(sel);
-          if (!sec) return;
-          ScrollTrigger.create({
-            trigger: sec,
-            start: 'top 52%',
-            end: 'bottom 52%',
-            onEnter: () => { chapterEl.textContent = label; },
-            onEnterBack: () => { chapterEl.textContent = label; }
-          });
-        });
-      }
-    }
-  } catch {
-    // Graceful fallback to native scroll & IntersectionObserver
-  }
-}
-
-initDesktopStoryMotion();
+/* Native scrolling preserved (zero wheel-hijacking); wide-desktop rail synced above */
